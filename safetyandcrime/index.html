@@ -33,6 +33,7 @@ h2{font-size:14px;margin:0 0 9px}
 .layer-row input{accent-color:#168f83}
 .layer-row .n{margin-left:auto;color:#70808a;font-variant-numeric:tabular-nums}
 .swatch{width:9px;height:9px;border-radius:50%;display:inline-block;flex:none}
+.transport-mini{width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:9px;font-weight:800;line-height:1;flex:none;box-shadow:0 1px 3px #142f3d40}.transport-mini.bus{background:#8149bb;border-radius:6px}.transport-mini.subway{background:#2878c7;border-radius:50%;font-size:11px}.leaflet-div-icon.transit-div-icon{background:transparent;border:0}.transit-marker{position:relative;width:26px;height:26px;display:flex;align-items:center;justify-content:center;border:2px solid #fff;box-shadow:0 1px 5px #18334570}.transit-marker svg{width:18px;height:18px;display:block}.transit-marker.bus{background:#687984;border-radius:7px}.transit-marker.night-bus{background:#8149bb;border-radius:7px}.transit-marker.subway{background:#2878c7;border-radius:50%}.transit-marker .night-badge{position:absolute;right:-5px;top:-5px;width:13px;height:13px;border:1px solid white;border-radius:50%;background:#e64a68;color:white;font-size:8px;line-height:11px;text-align:center;font-weight:800}
 .small{font-size:10px;color:var(--muted);line-height:1.55}
 .sources{margin-top:8px;border:1px solid var(--line);border-radius:9px;font-size:10px;color:#566b75}
 .sources summary{padding:9px;cursor:pointer;font-weight:700}.sources div{padding:0 10px 10px;line-height:1.55}
@@ -46,12 +47,13 @@ h2{font-size:14px;margin:0 0 9px}
 </head>
 <body>
 <header class="top">
-  <div><h1>관악 심야귀가 보행 안전공백 지도</h1><div class="subtitle">막차 뒤 정류장에서 주거지로 이어지는 모델 보행링크와 안전시설 위치를 함께 확인합니다.</div></div>
+  <div><h1>관악 심야귀가 보행 안전공백 지도</h1><div class="subtitle">막차 뒤 정류장 하차 수요로 추정한 귀가 보행 흐름과 안전시설 위치를 함께 확인합니다.</div></div>
   <a href="./crime_context.html">범죄 현황 맥락 보기 ↗</a>
 </header>
 <div class="layout">
   <aside class="side">
-    <div class="note"><b>분석 범위</b> 관악구 · 2026년 10월 · 23·00·01시 하차 수요 기반 · 최신 UNA β=0.003<br>지도는 시설 현황과 모델 보행링크의 자료상 공백을 보여줍니다. 범죄 예방 효과나 시설 작동 여부를 의미하지 않습니다.</div>
+    <div class="note"><b>분석 범위</b> 관악구 · 2026년 10월 · 23·00·01시 하차 수요 기반 · 최신 UNA β=0.003<br>시설 위치와 모델 추정 귀가 링크의 자료상 공백을 보여줍니다. 범죄 예방 효과나 시설 작동 여부를 뜻하지 않습니다.</div>
+    <div class="note"><b>일반 보행링크와 모델 추정 귀가 링크</b><br>일반 보행링크는 걸을 수 있는 전체 길망입니다. 모델 추정 귀가 링크는 그 길망 중 정류장 하차 수요를 주거지로 배분했을 때 심야 귀가 보행량이 추정된 구간만 보여줍니다. 현재 지도에는 0으로 추정된 구간과 보행량 형상이 없는 구간을 제외한 10,374개가 표시됩니다. 지도에서 안 보이는 길이 보행 불가라는 뜻은 아닙니다.</div>
     <h2>현재 보기 요약</h2>
     <div class="stats">
       <div class="stat"><b id="statLinks">—</b><span>심야 보행 흐름 링크</span></div>
@@ -80,11 +82,11 @@ h2{font-size:14px;margin:0 0 9px}
     <div class="section">
       <div class="control-label">지도 레이어</div>
       <div class="layer-list" id="layerList">
-        <label class="layer-row"><input type="checkbox" data-layer="routes" checked><span class="swatch" style="background:#e64a68"></span>모델 보행링크 <span class="n" id="countRoutes"></span></label>
-        <label class="layer-row"><input type="checkbox" data-layer="nodes"><span class="swatch" style="background:#243c4a"></span>보행노드(링크 끝점) <span class="n" id="countNodes"></span></label>
-        <label class="layer-row"><input type="checkbox" data-layer="nightBus" checked><span class="swatch" style="background:#8149bb"></span>심야버스 경유 정류장 <span class="n">143</span></label>
-        <label class="layer-row"><input type="checkbox" data-layer="subway" checked><span class="swatch" style="background:#2878c7"></span>지하철역 <span class="n">27</span></label>
-        <label class="layer-row"><input type="checkbox" data-layer="otherBus"><span class="swatch" style="background:#98a6ad"></span>일반 버스정류장 <span class="n">1,030</span></label>
+        <label class="layer-row"><input type="checkbox" data-layer="routes" checked><span class="swatch" style="background:#e64a68"></span>모델 추정 귀가 링크 <span class="n" id="countRoutes"></span></label>
+        <label class="layer-row"><input type="checkbox" data-layer="nodes"><span class="swatch" style="background:#243c4a"></span>모델 링크 노드(끝점) <span class="n" id="countNodes"></span></label>
+        <label class="layer-row"><input type="checkbox" data-layer="nightBus" checked><span class="transport-mini bus" aria-label="버스 아이콘">N</span>심야버스 경유 정류장 <span class="n">143</span></label>
+        <label class="layer-row"><input type="checkbox" data-layer="subway" checked><span class="transport-mini subway" aria-label="지하철 아이콘">M</span>지하철역 <span class="n">27</span></label>
+        <label class="layer-row"><input type="checkbox" data-layer="otherBus"><span class="transport-mini bus" aria-label="버스 아이콘">B</span>일반 버스정류장 <span class="n">1,030</span></label>
         <label class="layer-row"><input type="checkbox" data-layer="cctv"><span class="swatch" style="background:#c64d48"></span>CCTV <span class="n">2,457</span></label>
         <label class="layer-row"><input type="checkbox" data-layer="security_light"><span class="swatch" style="background:#dfa82a"></span>보안등 <span class="n">10,446</span></label>
         <label class="layer-row"><input type="checkbox" data-layer="emergency_bell" checked><span class="swatch" style="background:#168f91"></span>안전비상벨 <span class="n">1,483</span></label>
@@ -190,6 +192,17 @@ h2{font-size:14px;margin:0 0 9px}
       (p.coordinate_approx?'<br><b>주소 대표좌표 보완점</b>':'')+
       (key==='convenience_store'?'<br>영업시간·24시간 여부 미확인':'');
   }
+  function transitIcon(key){
+    const subway=key==="subway",night=key==="nightBus";
+    const busSvg="<svg viewBox='0 0 24 24' aria-hidden='true'><path d='M7 3.5h10a2 2 0 0 1 2 2v13H5v-13a2 2 0 0 1 2-2Z' fill='none' stroke='white' stroke-width='2'/><path d='M7.5 6.5h9v5h-9z' fill='none' stroke='white' stroke-width='1.6'/><path d='M7.5 14.5h9M8 18.5v2m8-2v2' stroke='white' stroke-width='1.6' stroke-linecap='round'/><circle cx='8' cy='18' r='1' fill='white'/><circle cx='16' cy='18' r='1' fill='white'/></svg>";
+    const railSvg="<svg viewBox='0 0 24 24' aria-hidden='true'><rect x='5' y='2.5' width='14' height='16.5' rx='4' fill='none' stroke='white' stroke-width='2'/><path d='M7.5 6h3.5v4H7.5zm5.5 0h3.5v4H13zM8 15h8M8 19l-2 2m10-2 2 2' fill='none' stroke='white' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/></svg>";
+    const cls=subway?"subway":night?"night-bus":"bus";
+    const html="<span class='transit-marker "+cls+"'>"+(subway?railSvg:busSvg)+(night?"<span class='night-badge'>N</span>":"")+"</span>";
+    return L.divIcon({className:"transit-div-icon",html:html,iconSize:[26,26],iconAnchor:[13,13],popupAnchor:[0,-12]});
+  }
+  function makeTransitLayer(features,key){
+    return L.geoJSON({type:"FeatureCollection",features:features},{pointToLayer:function(f,ll){return L.marker(ll,{icon:transitIcon(key),title:f.properties.name||""})},onEachFeature:function(f,l){l.bindPopup(popupForPoint(f.properties||{},key))}});
+  }
   function makePointLayer(features,key){
     const layer=L.geoJSON({type:'FeatureCollection',features:features},{
       renderer:renderer,
@@ -237,9 +250,9 @@ h2{font-size:14px;margin:0 0 9px}
     if(state.visible.routes)routeLayer.addTo(map);
     nodeLayer=makePointLayer(nodes,'nodes');
     if(state.visible.nodes)nodeLayer.addTo(map);
-    stopLayers.nightBus=makePointLayer(stops.filter(f=>f.properties.mode==='bus'&&f.properties.night_bus),'nightBus');
-    stopLayers.subway=makePointLayer(stops.filter(f=>f.properties.mode==='subway'),'subway');
-    stopLayers.otherBus=makePointLayer(stops.filter(f=>f.properties.mode==='bus'&&!f.properties.night_bus),'otherBus');
+    stopLayers.nightBus=makeTransitLayer(stops.filter(f=>f.properties.mode==='bus'&&f.properties.night_bus),'nightBus');
+    stopLayers.subway=makeTransitLayer(stops.filter(f=>f.properties.mode==='subway'),'subway');
+    stopLayers.otherBus=makeTransitLayer(stops.filter(f=>f.properties.mode==='bus'&&!f.properties.night_bus),'otherBus');
     const keys=['cctv','security_light','emergency_bell','safe_house','police','convenience_store'];
     keys.forEach(function(key){pointLayers[key]=makePointLayer(facilities.filter(f=>f.properties.category===key),key)});
     $('countRoutes').textContent=routes.length.toLocaleString();

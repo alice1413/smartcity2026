@@ -82,19 +82,18 @@ h2{font-size:14px;margin:0 0 9px}
     <div class="section">
       <div class="control-label">지도 레이어</div>
       <div class="layer-list" id="layerList">
-        <label class="layer-row"><input type="checkbox" data-layer="routes" checked><span class="swatch" style="background:#e64a68"></span>모델 추정 귀가 링크 <span class="n" id="countRoutes"></span></label>
+        <label class="layer-row"><input type="checkbox" data-layer="routes" checked><span class="legend-line" style="border-color:#168f83"></span>모델 보행량 링크 <span class="n" id="countRoutes"></span></label>
+        <label class="layer-row"><input type="checkbox" data-layer="gaps" checked><span class="legend-line" style="border-color:#e64a68"></span>공백 링크 <span class="n" id="countGaps"></span></label>
         <label class="layer-row"><input type="checkbox" data-layer="nodes"><span class="swatch" style="background:#243c4a"></span>모델 링크 노드(끝점) <span class="n" id="countNodes"></span></label>
         <label class="layer-row"><input type="checkbox" data-layer="nightBus" checked><span class="transport-mini bus" aria-label="버스 아이콘">N</span>심야버스 경유 정류장 <span class="n">143</span></label>
         <label class="layer-row"><input type="checkbox" data-layer="subway" checked><span class="transport-mini subway" aria-label="지하철 아이콘">M</span>지하철역 <span class="n">27</span></label>
-        <label class="layer-row"><input type="checkbox" data-layer="otherBus"><span class="transport-mini bus" aria-label="버스 아이콘">B</span>일반 버스정류장 <span class="n">1,030</span></label>
         <label class="layer-row"><input type="checkbox" data-layer="cctv"><span class="swatch" style="background:#c64d48"></span>CCTV <span class="n">2,457</span></label>
         <label class="layer-row"><input type="checkbox" data-layer="security_light"><span class="swatch" style="background:#dfa82a"></span>보안등 <span class="n">10,446</span></label>
         <label class="layer-row"><input type="checkbox" data-layer="emergency_bell" checked><span class="swatch" style="background:#168f91"></span>안전비상벨 <span class="n">1,483</span></label>
         <label class="layer-row"><input type="checkbox" data-layer="safe_house" checked><span class="swatch" style="background:#d24f7f"></span>안심지킴이집 <span class="n">51</span></label>
         <label class="layer-row"><input type="checkbox" data-layer="police" checked><span class="swatch" style="background:#5369b2"></span>지구대·파출소 <span class="n">6</span></label>
-        <label class="layer-row"><input type="checkbox" data-layer="convenience_store"><span class="swatch" style="background:#8a61ad"></span>편의점(24시간 여부 미확인) <span class="n">452</span></label>
       </div>
-      <div class="small" style="margin-top:7px">정류장 수요는 지하철 27개 역과 심야버스 경유 143개 정류장을 구분해 표시합니다. 일반 버스정류장은 선택해 볼 수 있습니다.</div>
+      <div class="small" style="margin-top:7px">빨간 선이 선택한 기준의 공백 링크입니다. 청록 선은 모델 보행량이 추정된 전체 링크이며, 필요하면 두 레이어를 각각 끄고 켤 수 있습니다.</div>
     </div>
     <div class="section">
       <div class="control-label">공백 판정 읽는 법</div>
@@ -113,20 +112,20 @@ h2{font-size:14px;margin:0 0 9px}
     </div>
   </aside>
   <main id="map">
-    <div class="map-top"><b>관악구 · 보행 흐름 링크</b><br>굵을수록 모델 보행량이 큼 · 빨강은 선택한 공백 기준에 해당</div>
-    <div class="map-legend" id="legend"><b>범례</b><br><span class="legend-line" style="border-color:#e64a68"></span>공백 링크<br><span class="legend-line" style="border-color:#168f83"></span>시설 확인 링크<br><span class="swatch" style="background:#8149bb;margin-right:5px"></span>심야버스 정류장<br><span class="swatch" style="background:#2878c7;margin-right:5px"></span>지하철역</div>
+    <div class="map-top"><b>관악구 · 심야 귀가 보행</b><br>빨강=선택한 기준의 공백 링크 · 청록=모델 보행량 링크 · 굵을수록 보행량이 큼</div>
+    <div class="map-legend" id="legend"><b>범례</b><br><span class="legend-line" style="border-color:#e64a68"></span>공백 링크<br><span class="legend-line" style="border-color:#168f83"></span>모델 보행량 링크<br><span class="swatch" style="background:#8149bb;margin-right:5px"></span>심야버스 정류장<br><span class="swatch" style="background:#2878c7;margin-right:5px"></span>지하철역</div>
   </main>
 </div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 (function(){
-  const palette={cctv:'#c64d48',security_light:'#dfa82a',emergency_bell:'#168f91',safe_house:'#d24f7f',police:'#5369b2',convenience_store:'#8a61ad'};
-  const labels={cctv:'방범 CCTV',security_light:'보안등',emergency_bell:'안전비상벨',safe_house:'안심지킴이집',police:'지구대·파출소',convenience_store:'편의점'};
+  const palette={cctv:'#c64d48',security_light:'#dfa82a',emergency_bell:'#168f91',safe_house:'#d24f7f',police:'#5369b2'};
+  const labels={cctv:'방범 CCTV',security_light:'보안등',emergency_bell:'안전비상벨',safe_house:'안심지킴이집',police:'지구대·파출소'};
   const map=L.map('map',{preferCanvas:true,zoomControl:true}).setView([37.47,126.94],13);
   const renderer=L.canvas({padding:0.4});
-  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap contributors'}).addTo(map);
-  const state={mode:'environment',threshold:50,visible:{routes:true,nodes:false,nightBus:true,subway:true,otherBus:false,cctv:false,security_light:false,emergency_bell:true,safe_house:true,police:true,convenience_store:false}};
-  let routes=[],stops=[],facilities=[],nodes=[],routeLayer=null,nodeLayer=null,boundaryLayer=null;
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,opacity:0.2,attribution:'© OpenStreetMap contributors'}).addTo(map);
+  const state={mode:'environment',threshold:50,visible:{routes:true,gaps:true,nodes:false,nightBus:true,subway:true,cctv:false,security_light:false,emergency_bell:true,safe_house:true,police:true}};
+  let routes=[],stops=[],facilities=[],nodes=[],routeLayer=null,gapLayer=null,nodeLayer=null,boundaryLayer=null;
   const pointLayers={}; const stopLayers={};
   const $=id=>document.getElementById(id);
   function safe(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -138,7 +137,7 @@ h2{font-size:14px;margin:0 0 9px}
     const p=feature.properties||{},q=Math.max(0,Math.min(100,Number(p.flow_pct||0)));
     let color;
     if(state.mode==='flow'){color=q>=90?'#173e8a':q>=70?'#2677b8':q>=40?'#48a7b8':'#8bc7c4'}
-    else{color=isGap(p)?'#e64a68':'#168f83'}
+    else{color='#168f83'}
     return {renderer:renderer,color:color,weight:1.25+2.6*q/100,opacity:0.45+0.5*q/100,lineCap:'round',lineJoin:'round'}
   }
   function routePopup(p){
@@ -163,6 +162,13 @@ h2{font-size:14px;margin:0 0 9px}
       $('statGaps').textContent='—';$('statPct').textContent='—';$('statHigh').textContent=routes.filter(f=>Number((f.properties||{}).flow_pct||0)>=75).length.toLocaleString();
     }
   }
+  function redrawGapLayer(){
+    if(gapLayer)map.removeLayer(gapLayer);
+    const gaps=state.mode==='flow'?[]:routes.filter(f=>isGap(f.properties||{}));
+    gapLayer=L.geoJSON({type:'FeatureCollection',features:gaps},{renderer:renderer,style:function(f){const q=Math.max(0,Math.min(100,Number((f.properties||{}).flow_pct||0)));return {color:'#e64a68',weight:3.1+2.2*q/100,opacity:.98,lineCap:'round',lineJoin:'round'}},onEachFeature:function(f,l){l.bindPopup(routePopup(f.properties||{}))}});
+    if(state.visible.gaps)gapLayer.addTo(map);
+    const count=document.getElementById("countGaps");if(count)count.textContent=gaps.length.toLocaleString();
+  }
   function redrawRoutes(){
     if(routeLayer)map.removeLayer(routeLayer);
     routeLayer=L.geoJSON({type:'FeatureCollection',features:routes},{
@@ -170,16 +176,17 @@ h2{font-size:14px;margin:0 0 9px}
       onEachFeature:function(f,l){l.bindPopup(routePopup(f.properties||{}))}
     });
     if(state.visible.routes)routeLayer.addTo(map);
+    redrawGapLayer();
     updateSummary();
   }
   function circleStyle(key,zoom){
-    const radius=key==='subway'?5.8:key==='nightBus'?4.6:key==='otherBus'?2.6:key==='nodes'?Math.min(4.5,1.8+Math.sqrt(zoom/4)):key==='security_light'?2.4:key==='cctv'?3.0:key==='emergency_bell'?3.6:key==='safe_house'?4.7:key==='police'?5.0:3.1;
-    const color=key==='subway'?'#2878c7':key==='nightBus'?'#8149bb':key==='otherBus'?'#98a6ad':key==='nodes'?'#243c4a':palette[key]||'#576b75';
+    const radius=key==='subway'?5.8:key==='nightBus'?4.6:key==='nodes'?Math.min(4.5,1.8+Math.sqrt(zoom/4)):key==='security_light'?2.4:key==='cctv'?3.0:key==='emergency_bell'?3.6:key==='safe_house'?4.7:key==='police'?5.0:3.1;
+    const color=key==='subway'?'#2878c7':key==='nightBus'?'#8149bb':key==='nodes'?'#243c4a':palette[key]||'#576b75';
     return {radius:radius,color:'#fff',weight:1,fillColor:color,fillOpacity:.88,renderer:renderer}
   }
   function popupForPoint(p,key){
-    if(key==='subway'||key==='nightBus'||key==='otherBus'){
-      return '<b>'+safe(key==='subway'?'지하철역':key==='nightBus'?'심야버스 경유 정류장':'일반 버스정류장')+'</b><br>'+safe(p.name||'이름 정보 없음')+
+    if(key==='subway'||key==='nightBus'){
+      return '<b>'+safe(key==='subway'?'지하철역':'심야버스 경유 정류장')+'</b><br>'+safe(p.name||'이름 정보 없음')+
         '<br>23·00·01시 모델 하차량 합계: '+safe(Number(p.alight_night||0).toFixed(1))+'명/일'+
         '<br>구 경계 안: '+(p.inside_gwanak?'예':'아니오')+' · 네트워크 연결 보정거리 '+safe(p.snap_m||0)+'m';
     }
@@ -190,7 +197,7 @@ h2{font-size:14px;margin:0 0 9px}
       (p.address?'<br>'+safe(p.address):'')+
       '<br>같은 좌표 집계 '+safe(p.aggregate_count||1)+'건'+
       (p.coordinate_approx?'<br><b>주소 대표좌표 보완점</b>':'')+
-      (key==='convenience_store'?'<br>영업시간·24시간 여부 미확인':'');
+      '';
   }
   function transitIcon(key){
     const subway=key==="subway",night=key==="nightBus";
@@ -214,8 +221,9 @@ h2{font-size:14px;margin:0 0 9px}
   function applyLayerState(){
     Object.keys(state.visible).forEach(function(key){
       if(key==='routes'){if(routeLayer){if(state.visible[key])routeLayer.addTo(map);else map.removeLayer(routeLayer)}return}
+      if(key==='gaps'){if(gapLayer){if(state.visible[key])gapLayer.addTo(map);else map.removeLayer(gapLayer)}return}
       if(key==='nodes'){if(nodeLayer){if(state.visible[key])nodeLayer.addTo(map);else map.removeLayer(nodeLayer)}return}
-      if(['nightBus','subway','otherBus'].includes(key)){
+      if(['nightBus','subway'].includes(key)){
         if(stopLayers[key]){if(state.visible[key])stopLayers[key].addTo(map);else map.removeLayer(stopLayers[key])}return;
       }
       if(pointLayers[key]){if(state.visible[key])pointLayers[key].addTo(map);else map.removeLayer(pointLayers[key])}
@@ -252,8 +260,7 @@ h2{font-size:14px;margin:0 0 9px}
     if(state.visible.nodes)nodeLayer.addTo(map);
     stopLayers.nightBus=makeTransitLayer(stops.filter(f=>f.properties.mode==='bus'&&f.properties.night_bus),'nightBus');
     stopLayers.subway=makeTransitLayer(stops.filter(f=>f.properties.mode==='subway'),'subway');
-    stopLayers.otherBus=makeTransitLayer(stops.filter(f=>f.properties.mode==='bus'&&!f.properties.night_bus),'otherBus');
-    const keys=['cctv','security_light','emergency_bell','safe_house','police','convenience_store'];
+    const keys=['cctv','security_light','emergency_bell','safe_house','police'];
     keys.forEach(function(key){pointLayers[key]=makePointLayer(facilities.filter(f=>f.properties.category===key),key)});
     $('countRoutes').textContent=routes.length.toLocaleString();
     $('countNodes').textContent=nodes.length.toLocaleString();
@@ -269,6 +276,8 @@ h2{font-size:14px;margin:0 0 9px}
 </script>
 </body>
 </html>
+
+
 
 
 

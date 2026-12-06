@@ -33,7 +33,7 @@ h2{font-size:14px;margin:0 0 9px}
 .layer-row input{accent-color:#168f83}
 .layer-row .n{margin-left:auto;color:#70808a;font-variant-numeric:tabular-nums}
 .swatch{width:9px;height:9px;border-radius:50%;display:inline-block;flex:none}
-.transport-mini{width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:9px;font-weight:800;line-height:1;flex:none;box-shadow:0 1px 3px #142f3d40}.transport-mini.bus{background:#8149bb;border-radius:6px}.transport-mini.subway{background:#2878c7;border-radius:50%;font-size:11px}.leaflet-div-icon.transit-div-icon{background:transparent;border:0}.transit-marker{position:relative;width:26px;height:26px;display:flex;align-items:center;justify-content:center;border:2px solid #fff;box-shadow:0 1px 5px #18334570}.transit-marker svg{width:18px;height:18px;display:block}.transit-marker.bus{background:#687984;border-radius:7px}.transit-marker.night-bus{background:#8149bb;border-radius:7px}.transit-marker.subway{background:#2878c7;border-radius:50%}.transit-marker .night-badge{position:absolute;right:-5px;top:-5px;width:13px;height:13px;border:1px solid white;border-radius:50%;background:#e64a68;color:white;font-size:8px;line-height:11px;text-align:center;font-weight:800}
+.transport-mini{width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:9px;font-weight:800;line-height:1;flex:none;box-shadow:0 1px 3px #142f3d40}.transport-mini.bus{background:#8149bb;border-radius:6px}.transport-mini.subway{background:#2878c7;border-radius:50%;font-size:11px}.leaflet-div-icon.transit-div-icon{background:transparent;border:0}.transit-marker{position:relative;width:26px;height:26px;display:flex;align-items:center;justify-content:center;border:2px solid #fff;box-shadow:0 1px 5px #18334570}.transit-marker svg{width:18px;height:18px;display:block}.transit-marker.bus{background:#687984;border-radius:7px}.transit-marker.bus-demand{background:#d18a00;border-radius:7px}.transit-marker.night-ops{background:#8149bb;border-radius:7px}.transit-marker.night-bus{background:#8149bb;border-radius:7px}.transit-marker.subway{background:#2878c7;border-radius:50%}.transit-marker .night-badge{position:absolute;right:-5px;top:-5px;width:13px;height:13px;border:1px solid white;border-radius:50%;background:#e64a68;color:white;font-size:8px;line-height:11px;text-align:center;font-weight:800}
 .small{font-size:10px;color:var(--muted);line-height:1.55}
 .sources{margin-top:8px;border:1px solid var(--line);border-radius:9px;font-size:10px;color:#566b75}
 .sources summary{padding:9px;cursor:pointer;font-weight:700}.sources div{padding:0 10px 10px;line-height:1.55}
@@ -48,11 +48,11 @@ h2{font-size:14px;margin:0 0 9px}
 <body>
 <header class="top">
   <div><h1>관악 심야귀가 보행 안전공백 지도</h1><div class="subtitle">막차 뒤 정류장 하차 수요로 추정한 귀가 보행 흐름과 안전시설 위치를 함께 확인합니다.</div></div>
-  <a href="./crime_context.html">범죄 현황 맥락 보기 ↗</a>
+  <nav><a href="./demand_context.html">심야 수요·통계 보기 ↗</a><span> · </span><a href="./crime_context.html">범죄 현황 맥락 보기 ↗</a></nav>
 </header>
 <div class="layout">
   <aside class="side">
-    <div class="note"><b>분석 범위</b> 관악구 · 2026년 10월 · 23·00·01시 하차 수요 기반 · 최신 UNA β=0.003<br>시설 위치와 모델 추정 귀가 링크의 자료상 공백을 보여줍니다. 범죄 예방 효과나 시설 작동 여부를 뜻하지 않습니다.</div>
+    <div class="note"><b>분석 범위</b> 관악구 · 기존 UNA 심야 하차 기반 모델 흐름 · β=0.003<br>새 정류장 레이어는 2026년 10월 하차 수요, 11월 운행 관측으로 분리했습니다. 새 자료로 보행 흐름을 다시 계산한 것은 아닙니다.</div>
     <div class="note"><b>일반 보행링크와 모델 추정 귀가 링크</b><br>일반 보행링크는 걸을 수 있는 전체 길망입니다. 모델 추정 귀가 링크는 그 길망 중 정류장 하차 수요를 주거지로 배분했을 때 심야 귀가 보행량이 추정된 구간만 보여줍니다. 현재 지도에는 0으로 추정된 구간과 보행량 형상이 없는 구간을 제외한 10,374개가 표시됩니다. 지도에서 안 보이는 길이 보행 불가라는 뜻은 아닙니다.</div>
     <h2>현재 보기 요약</h2>
     <div class="stats">
@@ -85,15 +85,16 @@ h2{font-size:14px;margin:0 0 9px}
         <label class="layer-row"><input type="checkbox" data-layer="routes" checked><span class="legend-line" style="border-color:#168f83"></span>모델 보행량 링크 <span class="n" id="countRoutes"></span></label>
         <label class="layer-row"><input type="checkbox" data-layer="gaps" checked><span class="legend-line" style="border-color:#e64a68"></span>공백 링크 <span class="n" id="countGaps"></span></label>
         <label class="layer-row"><input type="checkbox" data-layer="nodes"><span class="swatch" style="background:#243c4a"></span>모델 링크 노드(끝점) <span class="n" id="countNodes"></span></label>
-        <label class="layer-row"><input type="checkbox" data-layer="nightBus" checked><span class="transport-mini bus" aria-label="버스 아이콘">N</span>심야버스 경유 정류장 <span class="n">143</span></label>
-        <label class="layer-row"><input type="checkbox" data-layer="subway" checked><span class="transport-mini subway" aria-label="지하철 아이콘">M</span>지하철역 <span class="n">27</span></label>
+        <label class="layer-row"><input type="checkbox" data-layer="busDemand" checked><span class="transport-mini bus" aria-label="버스 아이콘">D</span>10월 버스 하차 수요 <span class="n" id="countBusDemand"></span></label>
+        <label class="layer-row"><input type="checkbox" data-layer="nightOps"><span class="transport-mini bus" aria-label="버스 아이콘">O</span>11월 운행 관측 정류장 <span class="n" id="countNightOps"></span></label>
+        <label class="layer-row"><input type="checkbox" data-layer="verifiedSubway" checked><span class="transport-mini subway" aria-label="지하철 아이콘">M</span>좌표 검증 지하철역(2호선) <span class="n" id="countVerifiedSubway"></span></label>
         <label class="layer-row"><input type="checkbox" data-layer="cctv"><span class="swatch" style="background:#c64d48"></span>CCTV <span class="n">2,457</span></label>
         <label class="layer-row"><input type="checkbox" data-layer="security_light"><span class="swatch" style="background:#dfa82a"></span>보안등 <span class="n">10,446</span></label>
         <label class="layer-row"><input type="checkbox" data-layer="emergency_bell" checked><span class="swatch" style="background:#168f91"></span>안전비상벨 <span class="n">1,483</span></label>
         <label class="layer-row"><input type="checkbox" data-layer="safe_house" checked><span class="swatch" style="background:#d24f7f"></span>안심지킴이집 <span class="n">51</span></label>
         <label class="layer-row"><input type="checkbox" data-layer="police" checked><span class="swatch" style="background:#5369b2"></span>지구대·파출소 <span class="n">6</span></label>
       </div>
-      <div class="small" style="margin-top:7px">빨간 선이 선택한 기준의 공백 링크입니다. 청록 선은 모델 보행량이 추정된 전체 링크이며, 필요하면 두 레이어를 각각 끄고 켤 수 있습니다.</div>
+      <div class="small" style="margin-top:7px">빨간 선이 선택한 기준의 공백 링크입니다. 청록 선은 기존 모델 보행량 링크입니다. 정류장 수요·운행 관측은 서로 다른 기간의 별도 자료입니다.</div>
     </div>
     <div class="section">
       <div class="control-label">공백 판정 읽는 법</div>
@@ -104,7 +105,8 @@ h2{font-size:14px;margin:0 0 9px}
           보행 링크·정류장·환경 공백: 관악구 UNA 팀원 전달 패키지(2026-12-05), QGIS 내보내기, 2026년 10월 23·00·01시 하루 평균 하차량, β=0.003.<br>
           CCTV·보안등 점: 같은 UNA 패키지의 06_CCTV 및 06_조명 레이어.<br>
           비상벨: 행정안전부 전국 안전비상벨 표준데이터에서 서울 자료 추출 및 좌표 보완 후보. 안심지킴이집: 전국 표준데이터 중 지도 가공본. 경찰: 경찰청 주소자료 좌표변환본.<br>
-          정류장: 최신 UNA 03_정류장_심야하차 레이어. 버스 중 owl 표시가 참인 정류장만 심야버스 경유로 분류.<br>
+          새 버스 하차수요: 2026년 10월 검증 315개 정류장, 월 누적 23·00·01시 합계. 심야버스 운행 관측: 2026-11-09~15 양의 운행 이벤트가 확인된 468개 관악구 정류장(승하차 인원 아님).<br>
+          지하철: 2026년 10월 9역×호선 수요 중 독립 공간검증을 통과한 2호선 대표좌표 4곳만 지도에 표시. 신림선 등 5곳은 좌표 후보라 지도에 표시하지 않으며, 표시점은 출입구가 아닙니다. 새 점 레이어는 기존 UNA 보행흐름 링크를 다시 계산하지 않습니다.<br>
           모든 지도 좌표는 WGS84(EPSG:4326). 직접 도움시설 거리는 EPSG:5179에서 계산. 점 자료는 관악구 경계 300m 주변까지, 정류장은 최신 UNA 분석 범위에 포함된 지점입니다.<br>
           정확한 등주 위치·시설 운영 상태·시설 효과는 보장하지 않습니다. 주소 대표좌표와 원자료 누락 가능성을 고려해 결과를 점검용으로 사용하세요.
         </div>
@@ -113,7 +115,7 @@ h2{font-size:14px;margin:0 0 9px}
   </aside>
   <main id="map">
     <div class="map-top"><b>관악구 · 심야 귀가 보행</b><br>빨강=선택한 기준의 공백 링크 · 청록=모델 보행량 링크 · 굵을수록 보행량이 큼</div>
-    <div class="map-legend" id="legend"><b>범례</b><br><span class="legend-line" style="border-color:#e64a68"></span>공백 링크<br><span class="legend-line" style="border-color:#168f83"></span>모델 보행량 링크<br><span class="swatch" style="background:#8149bb;margin-right:5px"></span>심야버스 정류장<br><span class="swatch" style="background:#2878c7;margin-right:5px"></span>지하철역</div>
+    <div class="map-legend" id="legend"><b>범례</b><br><span class="legend-line" style="border-color:#e64a68"></span>공백 링크<br><span class="legend-line" style="border-color:#168f83"></span>모델 보행량 링크<br><span class="swatch" style="background:#d18a00;margin-right:5px"></span>10월 버스 하차<br><span class="swatch" style="background:#8149bb;margin-right:5px"></span>11월 운행 관측<br><span class="swatch" style="background:#2878c7;margin-right:5px"></span>검증된 2호선역</div>
   </main>
 </div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -124,8 +126,8 @@ h2{font-size:14px;margin:0 0 9px}
   const map=L.map('map',{preferCanvas:true,zoomControl:true}).setView([37.47,126.94],13);
   const renderer=L.canvas({padding:0.4});
   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,opacity:0.45,attribution:'© OpenStreetMap contributors'}).addTo(map);
-  const state={mode:'environment',threshold:50,visible:{routes:true,gaps:true,nodes:false,nightBus:true,subway:true,cctv:false,security_light:false,emergency_bell:true,safe_house:true,police:true}};
-  let routes=[],stops=[],facilities=[],nodes=[],routeLayer=null,gapLayer=null,nodeLayer=null,boundaryLayer=null;
+  const state={mode:'environment',threshold:50,visible:{routes:true,gaps:true,nodes:false,busDemand:true,nightOps:false,verifiedSubway:true,cctv:false,security_light:false,emergency_bell:true,safe_house:true,police:true}};
+  let routes=[],facilities=[],nodes=[],routeLayer=null,gapLayer=null,nodeLayer=null,boundaryLayer=null;
   const pointLayers={}; const stopLayers={};
   const $=id=>document.getElementById(id);
   function safe(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -185,10 +187,22 @@ h2{font-size:14px;margin:0 0 9px}
     return {radius:radius,color:'#fff',weight:1,fillColor:color,fillOpacity:.88,renderer:renderer}
   }
   function popupForPoint(p,key){
-    if(key==='subway'||key==='nightBus'){
-      return '<b>'+safe(key==='subway'?'지하철역':'심야버스 경유 정류장')+'</b><br>'+safe(p.name||'이름 정보 없음')+
-        '<br>23·00·01시 모델 하차량 합계: '+safe(Number(p.alight_night||0).toFixed(1))+'명/일'+
-        '<br>구 경계 안: '+(p.inside_gwanak?'예':'아니오')+' · 네트워크 연결 보정거리 '+safe(p.snap_m||0)+'m';
+    if(key==='busDemand'){
+      return '<b>10월 버스 하차 수요</b><br>'+safe(p.stop_name||'정류장명 없음')+
+        '<br>심야 하차 월 누계: '+Number(p.alight_night_total||0).toLocaleString()+'명'+
+        '<br>23시 '+Number(p.alight_23||0).toLocaleString()+' · 00시 '+Number(p.alight_00||0).toLocaleString()+' · 01시 '+Number(p.alight_01||0).toLocaleString()+
+        '<br>좌표: 독립 기준점 5m 이내 검증';
+    }
+    if(key==='nightOps'){
+      return '<b>11월 운행 관측 정류장</b><br>'+safe(p.official_stop_name||'정류장명 없음')+
+        '<br>관측기간: 2026-11-09~15'+
+        '<br>운행 이벤트 관측: 23시 '+(p.positive_23?'있음':'없음')+' · 00시 '+(p.positive_00?'있음':'없음')+' · 01시 '+(p.positive_01?'있음':'없음')+
+        '<br>이 표시는 승객 수나 현재 운행 보장이 아닙니다.';
+    }
+    if(key==='verifiedSubway'){
+      return '<b>좌표 검증 지하철역 대표점</b><br>'+safe(p.station_name||'역명 없음')+' · '+safe(p.line_name||'')+
+        '<br>심야 하차 월 누계: '+Number(p.alight_night_total||0).toLocaleString()+'명'+
+        '<br>독립 위치 검증 통과 · 역사 출입구 좌표가 아닙니다.';
     }
     if(key==='nodes')return '<b>보행노드</b><br>연결 링크 '+safe(p.degree)+'개 · 인접 링크 중 최대 모델 보행량 '+safe(p.max_link_flow);
     if(key==='routes')return routePopup(p);
@@ -200,15 +214,15 @@ h2{font-size:14px;margin:0 0 9px}
       '';
   }
   function transitIcon(key){
-    const subway=key==="subway",night=key==="nightBus";
+    const subway=key==="verifiedSubway",night=key==="nightOps",demand=key==="busDemand";
     const busSvg="<svg viewBox='0 0 24 24' aria-hidden='true'><path d='M7 3.5h10a2 2 0 0 1 2 2v13H5v-13a2 2 0 0 1 2-2Z' fill='none' stroke='white' stroke-width='2'/><path d='M7.5 6.5h9v5h-9z' fill='none' stroke='white' stroke-width='1.6'/><path d='M7.5 14.5h9M8 18.5v2m8-2v2' stroke='white' stroke-width='1.6' stroke-linecap='round'/><circle cx='8' cy='18' r='1' fill='white'/><circle cx='16' cy='18' r='1' fill='white'/></svg>";
     const railSvg="<svg viewBox='0 0 24 24' aria-hidden='true'><rect x='5' y='2.5' width='14' height='16.5' rx='4' fill='none' stroke='white' stroke-width='2'/><path d='M7.5 6h3.5v4H7.5zm5.5 0h3.5v4H13zM8 15h8M8 19l-2 2m10-2 2 2' fill='none' stroke='white' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/></svg>";
-    const cls=subway?"subway":night?"night-bus":"bus";
-    const html="<span class='transit-marker "+cls+"'>"+(subway?railSvg:busSvg)+(night?"<span class='night-badge'>N</span>":"")+"</span>";
+    const cls=subway?"subway":night?"night-ops":demand?"bus-demand":"bus";
+    const html="<span class='transit-marker "+cls+"'>"+(subway?railSvg:busSvg)+(night?"<span class='night-badge'>O</span>":demand?"<span class='night-badge'>D</span>":"")+"</span>";
     return L.divIcon({className:"transit-div-icon",html:html,iconSize:[26,26],iconAnchor:[13,13],popupAnchor:[0,-12]});
   }
   function makeTransitLayer(features,key){
-    return L.geoJSON({type:"FeatureCollection",features:features},{pointToLayer:function(f,ll){return L.marker(ll,{icon:transitIcon(key),title:f.properties.name||""})},onEachFeature:function(f,l){l.bindPopup(popupForPoint(f.properties||{},key))}});
+    return L.geoJSON({type:"FeatureCollection",features:features},{pointToLayer:function(f,ll){return L.marker(ll,{icon:transitIcon(key),title:f.properties.name||f.properties.stop_name||f.properties.official_stop_name||f.properties.station_name||""})},onEachFeature:function(f,l){l.bindPopup(popupForPoint(f.properties||{},key))}});
   }
   function makePointLayer(features,key){
     const layer=L.geoJSON({type:'FeatureCollection',features:features},{
@@ -223,7 +237,7 @@ h2{font-size:14px;margin:0 0 9px}
       if(key==='routes'){if(routeLayer){if(state.visible[key])routeLayer.addTo(map);else map.removeLayer(routeLayer)}return}
       if(key==='gaps'){if(gapLayer){if(state.visible[key])gapLayer.addTo(map);else map.removeLayer(gapLayer)}return}
       if(key==='nodes'){if(nodeLayer){if(state.visible[key])nodeLayer.addTo(map);else map.removeLayer(nodeLayer)}return}
-      if(['nightBus','subway'].includes(key)){
+      if(['busDemand','nightOps','verifiedSubway'].includes(key)){
         if(stopLayers[key]){if(state.visible[key])stopLayers[key].addTo(map);else map.removeLayer(stopLayers[key])}return;
       }
       if(pointLayers[key]){if(state.visible[key])pointLayers[key].addTo(map);else map.removeLayer(pointLayers[key])}
@@ -242,24 +256,30 @@ h2{font-size:14px;margin:0 0 9px}
   document.querySelectorAll('[data-layer]').forEach(input=>input.addEventListener('change',function(){
     state.visible[input.dataset.layer]=input.checked;applyLayerState();
   }));
-  async function fetchGeo(path){const r=await fetch(path);if(!r.ok)throw Error(path);const packed=await r.arrayBuffer();const stream=new Blob([packed]).stream().pipeThrough(new DecompressionStream('gzip'));return await new Response(stream).json()}
+  async function fetchGeo(path){const r=await fetch(path);if(!r.ok)throw Error(path);let packed=await r.arrayBuffer();if(path.endsWith('.b64')){const raw=atob(new TextDecoder().decode(packed).trim());const bytes=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);packed=bytes}const stream=new Blob([packed]).stream().pipeThrough(new DecompressionStream('gzip'));return await new Response(stream).json()}
   async function load(){
-    const [routeFC,stopFC,facilityFC,nodeFC,boundaryFC]=await Promise.all([
+    const [routeFC,facilityFC,nodeFC,boundaryFC,busDemandFC,nightOpsFC,approvedSubwayFC]=await Promise.all([
       fetchGeo('./walk_links_gwanak.geojson.gz'),
-      fetchGeo('./transit_stops_gwanak.geojson.gz'),
       fetchGeo('./safety_facilities_gwanak.geojson.gz'),
       fetchGeo('./walk_nodes_gwanak.geojson.gz'),
-      fetchGeo('./gwanak_boundary.geojson.gz')
+      fetchGeo('./gwanak_boundary.geojson.gz'),
+      fetchGeo('./bus_alighting_315_202610.geojson.gz.b64'),
+      fetchGeo('./night_bus_ops_468_202611.geojson.gz.b64'),
+      fetchGeo('./subway_4_approved_202610.geojson.gz.b64')
     ]);
-    routes=routeFC.features||[];stops=stopFC.features||[];facilities=facilityFC.features||[];nodes=nodeFC.features||[];
+    routes=routeFC.features||[];facilities=facilityFC.features||[];nodes=nodeFC.features||[];
     boundaryLayer=L.geoJSON(boundaryFC,{style:{color:'#314b5a',weight:2,dashArray:'6 5',fill:false,opacity:.8}}).addTo(map);
     const bounds=boundaryLayer.getBounds();if(bounds.isValid())map.fitBounds(bounds,{padding:[25,25],maxZoom:14});
     routeLayer=L.geoJSON(routeFC,{renderer:renderer,style:routeStyle,onEachFeature:function(f,l){l.bindPopup(routePopup(f.properties||{}))}});
     if(state.visible.routes)routeLayer.addTo(map);
     nodeLayer=makePointLayer(nodes,'nodes');
     if(state.visible.nodes)nodeLayer.addTo(map);
-    stopLayers.nightBus=makeTransitLayer(stops.filter(f=>f.properties.mode==='bus'&&f.properties.night_bus),'nightBus');
-    stopLayers.subway=makeTransitLayer(stops.filter(f=>f.properties.mode==='subway'),'subway');
+    stopLayers.busDemand=makeTransitLayer(busDemandFC.features||[],'busDemand');
+    stopLayers.nightOps=makeTransitLayer(nightOpsFC.features||[],'nightOps');
+    stopLayers.verifiedSubway=makeTransitLayer(approvedSubwayFC.features||[],'verifiedSubway');
+    $('countBusDemand').textContent=(busDemandFC.features||[]).length.toLocaleString();
+    $('countNightOps').textContent=(nightOpsFC.features||[]).length.toLocaleString();
+    $('countVerifiedSubway').textContent=(approvedSubwayFC.features||[]).length.toLocaleString();
     const keys=['cctv','security_light','emergency_bell','safe_house','police'];
     keys.forEach(function(key){pointLayers[key]=makePointLayer(facilities.filter(f=>f.properties.category===key),key)});
     $('countRoutes').textContent=routes.length.toLocaleString();
@@ -276,6 +296,9 @@ h2{font-size:14px;margin:0 0 9px}
 </script>
 </body>
 </html>
+
+
+
 
 
 

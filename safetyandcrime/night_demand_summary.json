@@ -1,0 +1,437 @@
+{
+  "busAlighting": {
+    "observedMonth": "2026-10",
+    "stops": 315,
+    "monthlyTotal": 101046.0,
+    "monthlyByHour": {
+      "h23": 86570.0,
+      "h00": 13888.0,
+      "h01": 588.0
+    }
+  },
+  "busOperations": {
+    "observedPeriod": "2026-11-09/15",
+    "stops": 468,
+    "positive23": 467,
+    "positive00": 335,
+    "positive01": 59
+  },
+  "subwayDemand": {
+    "observedMonth": "2026-10",
+    "stationLines": 9,
+    "total": 286307.0,
+    "spatiallyApproved": 4,
+    "approvedTotal": 251016.0
+  },
+  "busTrend": [
+    {
+      "month": "202411",
+      "total": 98440.0,
+      "stops": 314
+    },
+    {
+      "month": "202412",
+      "total": 103049.0,
+      "stops": 314
+    },
+    {
+      "month": "202501",
+      "total": 85656.0,
+      "stops": 314
+    },
+    {
+      "month": "202502",
+      "total": 83675.0,
+      "stops": 314
+    },
+    {
+      "month": "202503",
+      "total": 102213.0,
+      "stops": 314
+    },
+    {
+      "month": "202504",
+      "total": 99991.0,
+      "stops": 314
+    },
+    {
+      "month": "202505",
+      "total": 102853.0,
+      "stops": 314
+    },
+    {
+      "month": "202506",
+      "total": 97022.0,
+      "stops": 314
+    },
+    {
+      "month": "202507",
+      "total": 102687.0,
+      "stops": 314
+    },
+    {
+      "month": "202508",
+      "total": 98644.0,
+      "stops": 315
+    },
+    {
+      "month": "202509",
+      "total": 103082.0,
+      "stops": 315
+    },
+    {
+      "month": "202510",
+      "total": 93478.0,
+      "stops": 315
+    },
+    {
+      "month": "202511",
+      "total": 98693.0,
+      "stops": 315
+    },
+    {
+      "month": "202512",
+      "total": 107385.0,
+      "stops": 315
+    },
+    {
+      "month": "202601",
+      "total": 91341.0,
+      "stops": 315
+    },
+    {
+      "month": "202602",
+      "total": 79272.0,
+      "stops": 315
+    },
+    {
+      "month": "202603",
+      "total": 102735.0,
+      "stops": 315
+    },
+    {
+      "month": "202604",
+      "total": 104680.0,
+      "stops": 315
+    },
+    {
+      "month": "202605",
+      "total": 106698.0,
+      "stops": 315
+    },
+    {
+      "month": "202606",
+      "total": 100653.0,
+      "stops": 315
+    },
+    {
+      "month": "202607",
+      "total": 104313.0,
+      "stops": 315
+    },
+    {
+      "month": "202608",
+      "total": 99464.0,
+      "stops": 315
+    },
+    {
+      "month": "202609",
+      "total": 99962.0,
+      "stops": 315
+    },
+    {
+      "month": "202610",
+      "total": 101046.0,
+      "stops": 315
+    }
+  ],
+  "subwayTrend": [
+    {
+      "month": "202411",
+      "total": 276514.0,
+      "stationLines": 9
+    },
+    {
+      "month": "202412",
+      "total": 294407.0,
+      "stationLines": 9
+    },
+    {
+      "month": "202501",
+      "total": 240771.0,
+      "stationLines": 9
+    },
+    {
+      "month": "202502",
+      "total": 241380.0,
+      "stationLines": 9
+    },
+    {
+      "month": "202503",
+      "total": 279826.0,
+      "stationLines": 9
+    },
+    {
+      "month": "202504",
+      "total": 284959.0,
+      "stationLines": 9
+    },
+    {
+      "month": "202505",
+      "total": 291931.0,
+      "stationLines": 9
+    },
+    {
+      "month": "202506",
+      "total": 270403.0,
+      "stationLines": 9
+    },
+    {
+      "month": "202507",
+      "total": 285973.0,
+      "stationLines": 9
+    },
+    {
+      "month": "202508",
+      "total": 271255.0,
+      "stationLines": 9
+    },
+    {
+      "month": "202509",
+      "total": 278772.0,
+      "stationLines": 9
+    },
+    {
+      "month": "202510",
+      "total": 257034.0,
+      "stationLines": 9
+    },
+    {
+      "month": "202511",
+      "total": 273957.0,
+      "stationLines": 9
+    },
+    {
+      "month": "202512",
+      "total": 312723.0,
+      "stationLines": 9
+    },
+    {
+      "month": "202601",
+      "total": 268346.0,
+      "stationLines": 9
+    },
+    {
+      "month": "202602",
+      "total": 229532.0,
+      "stationLines": 9
+    },
+    {
+      "month": "202603",
+      "total": 285289.0,
+      "stationLines": 9
+    },
+    {
+      "month": "202604",
+      "total": 301271.0,
+      "stationLines": 9
+    },
+    {
+      "month": "202605",
+      "total": 295439.0,
+      "stationLines": 9
+    },
+    {
+      "month": "202606",
+      "total": 286079.0,
+      "stationLines": 9
+    },
+    {
+      "month": "202607",
+      "total": 286395.0,
+      "stationLines": 9
+    },
+    {
+      "month": "202608",
+      "total": 271923.0,
+      "stationLines": 9
+    },
+    {
+      "month": "202609",
+      "total": 275138.0,
+      "stationLines": 9
+    },
+    {
+      "month": "202610",
+      "total": 286307.0,
+      "stationLines": 9
+    }
+  ],
+  "homeDongRank": {
+    "observedMonth": "2026-10",
+    "completeNights": 30,
+    "dongs": [
+      {
+        "dong": "청룡동",
+        "rank": 1,
+        "avgAll": 1184.4,
+        "avgFemale2039": 391.28,
+        "femaleNights": 30
+      },
+      {
+        "dong": "신림동",
+        "rank": 2,
+        "avgAll": 973.97,
+        "avgFemale2039": 317.0,
+        "femaleNights": 30
+      },
+      {
+        "dong": "대학동",
+        "rank": 3,
+        "avgAll": 853.64,
+        "avgFemale2039": 190.46,
+        "femaleNights": 30
+      },
+      {
+        "dong": "은천동",
+        "rank": 4,
+        "avgAll": 848.34,
+        "avgFemale2039": 186.71,
+        "femaleNights": 30
+      },
+      {
+        "dong": "행운동",
+        "rank": 5,
+        "avgAll": 805.57,
+        "avgFemale2039": 248.15,
+        "femaleNights": 30
+      },
+      {
+        "dong": "낙성대동",
+        "rank": 6,
+        "avgAll": 776.5,
+        "avgFemale2039": 235.08,
+        "femaleNights": 30
+      },
+      {
+        "dong": "서원동",
+        "rank": 7,
+        "avgAll": 753.36,
+        "avgFemale2039": 215.22,
+        "femaleNights": 30
+      },
+      {
+        "dong": "서림동",
+        "rank": 8,
+        "avgAll": 742.95,
+        "avgFemale2039": 169.88,
+        "femaleNights": 30
+      },
+      {
+        "dong": "인헌동",
+        "rank": 9,
+        "avgAll": 725.22,
+        "avgFemale2039": 209.97,
+        "femaleNights": 30
+      },
+      {
+        "dong": "미성동",
+        "rank": 10,
+        "avgAll": 720.01,
+        "avgFemale2039": 145.64,
+        "femaleNights": 30
+      },
+      {
+        "dong": "성현동",
+        "rank": 11,
+        "avgAll": 718.3,
+        "avgFemale2039": 136.89,
+        "femaleNights": 30
+      },
+      {
+        "dong": "신사동",
+        "rank": 12,
+        "avgAll": 633.34,
+        "avgFemale2039": 205.57,
+        "femaleNights": 30
+      },
+      {
+        "dong": "조원동",
+        "rank": 13,
+        "avgAll": 594.52,
+        "avgFemale2039": 175.53,
+        "femaleNights": 30
+      },
+      {
+        "dong": "보라매동",
+        "rank": 14,
+        "avgAll": 591.18,
+        "avgFemale2039": 149.38,
+        "femaleNights": 30
+      },
+      {
+        "dong": "난곡동",
+        "rank": 15,
+        "avgAll": 527.02,
+        "avgFemale2039": 115.03,
+        "femaleNights": 30
+      },
+      {
+        "dong": "남현동",
+        "rank": 16,
+        "avgAll": 509.89,
+        "avgFemale2039": 136.23,
+        "femaleNights": 30
+      },
+      {
+        "dong": "중앙동",
+        "rank": 17,
+        "avgAll": 509.79,
+        "avgFemale2039": 160.31,
+        "femaleNights": 30
+      },
+      {
+        "dong": "신원동",
+        "rank": 18,
+        "avgAll": 463.62,
+        "avgFemale2039": 131.06,
+        "femaleNights": 30
+      },
+      {
+        "dong": "삼성동",
+        "rank": 19,
+        "avgAll": 456.42,
+        "avgFemale2039": 64.92,
+        "femaleNights": 30
+      },
+      {
+        "dong": "난향동",
+        "rank": 20,
+        "avgAll": 275.69,
+        "avgFemale2039": 44.7,
+        "femaleNights": 30
+      },
+      {
+        "dong": "청림동",
+        "rank": 21,
+        "avgAll": 274.52,
+        "avgFemale2039": 51.88,
+        "femaleNights": 30
+      }
+    ]
+  },
+  "livingPopulation": {
+    "observedPeriod": "2026-11-12/18",
+    "hours": [
+      "23",
+      "00",
+      "01"
+    ],
+    "rows": 1364,
+    "unique250mGrids": 373,
+    "administrativeDongs": 21,
+    "multiDongGrids": 76,
+    "mapReady": false,
+    "reason": "격자 경계 도형 미포함; 행정동 다중연결 격자 처리 미확정"
+  }
+}

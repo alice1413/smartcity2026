@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>관악 심야 수요·귀가 이동 통계</title>
+<style>
+:root{--ink:#172b3a;--muted:#60717c;--line:#dce5e9;--bg:#f4f7f8;--teal:#168f83;--violet:#7651b5;--gold:#d18a00}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,"Malgun Gothic",sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 24px;background:#fff;border-bottom:1px solid var(--line)}
+h1{font-size:22px;margin:0 0 4px}header p{font-size:12px;color:var(--muted);margin:0}nav{font-size:13px;white-space:nowrap}a{color:#087f8c;text-decoration:none;font-weight:700}
+main{max-width:1180px;margin:0 auto;padding:20px}
+.note{background:#eef5f4;border-radius:10px;padding:13px 16px;color:#405964;font-size:13px;line-height:1.65;margin-bottom:16px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0 18px}
+.card,.panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px}
+.card b{display:block;font-size:22px;margin-bottom:3px}.card span{font-size:11px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.panel h2{font-size:16px;margin:0 0 6px}.panel p{font-size:12px;color:var(--muted);line-height:1.55;margin:0 0 10px}
+.chart{width:100%;min-height:230px}.chart svg{display:block;width:100%;height:auto}.axis{stroke:#dce5e9;stroke-width:1}.axis-label{fill:#60717c;font-size:10px}.bar{opacity:.88}.bar:hover{opacity:1}
+.select-row{display:flex;align-items:center;gap:8px;margin:10px 0}.select-row label{font-size:12px;font-weight:700}.select-row select{padding:7px 9px;border:1px solid var(--line);border-radius:7px;background:white;color:var(--ink)}
+.ranks{display:grid;gap:7px}.rank-row{display:grid;grid-template-columns:76px 1fr 68px;align-items:center;gap:8px;font-size:11px}.rank-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.track{height:12px;background:#eef2f4;border-radius:8px;overflow:hidden}.fill{height:100%;background:var(--violet);border-radius:8px}.rank-value{text-align:right;font-variant-numeric:tabular-nums;color:#405964}
+.full{grid-column:1/-1}.qa-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:10px}.qa{padding:10px;background:#f5f8f9;border-radius:8px;font-size:11px;line-height:1.5}.qa b{display:block;font-size:16px}
+footer{padding:22px 4px;color:var(--muted);font-size:11px;line-height:1.6}
+@media(max-width:760px){header{align-items:flex-start;flex-direction:column;padding:15px}main{padding:12px}.cards{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.full{grid-column:auto}.qa-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+ <div><h1>관악 심야 수요·귀가 이동 통계</h1><p>서로 다른 기간과 의미의 자료를 분리해 살펴봅니다.</p></div>
+ <nav><a href="./index.html">안전공백 지도 ↗</a>　<a href="./crime_context.html">범죄 맥락 ↗</a></nav>
+</header>
+<main>
+ <div class="note"><b>읽는 방법</b><br>버스 하차량은 2026년 10월 월 누계, 버스 운행 관측은 2026년 11월 9~15일의 운행 이벤트 관측, 생활인구는 11월 12~18일 7일 평균입니다. 기간이 달라 서로 더하거나 같은 시점의 수요·공급으로 비교하지 않습니다. 지도 보행량은 기존 UNA 결과이며 새 자료로 다시 산출하지 않았습니다.</div>
+ <section class="cards">
+  <div class="card"><b id="busKpi">—</b><span>10월 심야 버스 하차 월 누계 · 검증 정류장 315곳</span></div>
+  <div class="card"><b id="opsKpi">—</b><span>11월 운행 이벤트 관측 정류장 · 관악 내부 468곳</span></div>
+  <div class="card"><b id="subKpi">—</b><span>10월 지하철 9역×호선 하차 누계 · 위치 검증 4곳</span></div>
+  <div class="card"><b id="homeKpi">—</b><span>10월 완전 야간 30일 · 귀가 목적 이동 추정</span></div>
+ </section>
+ <section class="grid">
+  <article class="panel">
+   <h2>버스 심야 하차 추이</h2>
+   <p>승인된 315개 정류장 ID에 해당하는 월별 하차량의 합입니다. 관악구 전체 버스 정류장 총계가 아닙니다.</p>
+   <div class="chart" id="busTrend"></div>
+  </article>
+  <article class="panel">
+   <h2>지하철 심야 하차 추이</h2>
+   <p>9개 역×호선의 월별 합계입니다. 5개 신림선 좌표는 독립 검증되지 않아 이 지도에는 표시하지 않았습니다.</p>
+   <div class="chart" id="subwayTrend"></div>
+  </article>
+  <article class="panel">
+   <h2>행정동별 귀가 목적 이동 추정</h2>
+   <p>2026년 10월 30개 완전 야간의 1야간당 평균입니다. 실제 보행량이 아니라 수단 전체의 귀가 목적 이동 추정입니다.</p>
+   <div class="select-row"><label for="homeMetric">표시 지표</label><select id="homeMetric"><option value="avgAll">전체 귀가 목적 이동</option><option value="avgFemale2039">여성 20~39세 귀가 목적 이동</option></select></div>
+   <div class="ranks" id="homeRanks"></div>
+  </article>
+  <article class="panel">
+   <h2>생활인구 자료는 지도화 보류</h2>
+   <p>수치 자료는 받았지만, 이번 버전은 격자 도형과 동 경계 격자 분할 기준이 없어 지도·동별 합계에 반영하지 않았습니다.</p>
+   <div class="qa-grid">
+    <div class="qa"><b id="popGrids">—</b>고유 250m 격자</div>
+    <div class="qa"><b id="popDongs">—</b>연결된 행정동</div>
+    <div class="qa"><b id="popMulti">—</b>여러 동에 연결된 격자</div>
+   </div>
+   <p style="margin-top:10px">억제 표시(*)도 0으로 바꾸지 않았습니다. 격자 공간자료와 경계 격자 처리 기준을 확보한 뒤 지도화하는 편이 안전합니다.</p>
+  </article>
+ </section>
+ <footer>
+  <b>자료와 한계</b><br>
+  버스 하차: 2026년 10월 검증 정류장 315곳. 23·00·01시 월 누계 101,046명이며 24개월 추이는 같은 정류장 ID 부분집합입니다.<br>
+  버스 운행: 2026-11-09~15 관악구 내부 468곳의 양의 운행 이벤트 관측입니다. 23·00·01시 플래그는 사람 수가 아니며, 11월 관측이 이후의 운행을 보장하지 않습니다. 신규 147곳은 468곳에 이미 포함돼 있어 별도 합산하지 않았습니다.<br>
+  지하철: 9역×호선의 2026년 10월 심야 하차 월 누계는 286,307명입니다. 그중 좌표 독립 검증을 통과한 2호선 4곳의 합은 251,016명입니다. 표시 위치는 역 대표점이지 출입구가 아닙니다.<br>
+  귀가 목적 이동: 행정동별 생활이동 추정이며, 보행으로만 이동한 사람 수가 아닙니다. 여성 20~39 지표는 유효한 야간 수가 다를 수 있습니다.
+ </footer>
+</main>
+<script>
+(function(){
+ const fmt=n=>Number(n||0).toLocaleString('ko-KR');
+ function renderTrend(rows,targetId,color,unit){
+  const el=document.getElementById(targetId);
+  const w=760,h=250,l=52,r=12,t=16,b=38,ph=h-t-b,pw=w-l-r;
+  const maxVal=Math.max.apply(null,rows.map(x=>Number(x.total)||0));
+  const cap=Math.ceil(maxVal/50000)*50000;
+  const step=pw/rows.length,barW=Math.max(5,step*.62);
+  let s='<svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="월별 심야 하차 추이">';
+  for(let i=0;i<=4;i++){const y=t+ph*i/4,val=cap*(1-i/4);s+='<line class="axis" x1="'+l+'" y1="'+y+'" x2="'+(w-r)+'" y2="'+y+'"></line><text class="axis-label" x="'+(l-7)+'" y="'+(y+3)+'" text-anchor="end">'+(val/10000).toFixed(0)+'만</text>'}
+  rows.forEach((d,i)=>{const v=Number(d.total)||0,bh=(v/cap)*ph,x=l+i*step+(step-barW)/2,y=t+ph-bh;const title=d.month.slice(0,4)+'년 '+d.month.slice(4)+'월 · '+fmt(v)+unit+(d.stops?' · '+d.stops+'개 정류장':' · '+d.stationLines+'개 역×호선');s+='<rect class="bar" x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+barW.toFixed(1)+'" height="'+bh.toFixed(1)+'" rx="2" fill="'+color+'"><title>'+title+'</title></rect>';if(i===0||i===rows.length-1||i%6===5){s+='<text class="axis-label" x="'+(x+barW/2).toFixed(1)+'" y="'+(h-11)+'" text-anchor="middle">'+d.month.slice(0,4)+'.'+d.month.slice(4)+'</text>'}});
+  s+='</svg>';el.innerHTML=s;
+ }
+ function renderHome(data,metric){
+  const el=document.getElementById('homeRanks');el.textContent='';
+  const rows=data.slice().sort((a,b)=>b[metric]-a[metric]);
+  const max=Math.max.apply(null,rows.map(x=>x[metric]||0));
+  rows.forEach((d,i)=>{const row=document.createElement('div');row.className='rank-row';
+   const name=document.createElement('span');name.className='rank-name';name.textContent=(i+1)+'. '+d.dong;
+   const track=document.createElement('div');track.className='track';const fill=document.createElement('div');fill.className='fill';fill.style.width=(100*(d[metric]||0)/max)+'%';track.appendChild(fill);
+   const val=document.createElement('span');val.className='rank-value';val.textContent=fmt(d[metric]);row.title=d.dong+' · '+fmt(d[metric])+'명/완전 야간당'+(metric==='avgFemale2039'?' · 유효 야간 '+d.femaleNights+'일':'');row.append(name,track,val);el.appendChild(row);
+  });
+ }
+ fetch('./night_demand_summary.json').then(r=>{if(!r.ok)throw new Error('summary');return r.json()}).then(d=>{
+  document.getElementById('busKpi').textContent=fmt(d.busAlighting.monthlyTotal)+'명';
+  document.getElementById('opsKpi').textContent=fmt(d.busOperations.stops)+'곳';
+  document.getElementById('subKpi').textContent=fmt(d.subwayDemand.total)+'명';
+  document.getElementById('homeKpi').textContent=fmt(d.homeDongRank.dongs.length)+'개 동';
+  document.getElementById('popGrids').textContent=fmt(d.livingPopulation.unique250mGrids);
+  document.getElementById('popDongs').textContent=fmt(d.livingPopulation.administrativeDongs);
+  document.getElementById('popMulti').textContent=fmt(d.livingPopulation.multiDongGrids);
+  renderTrend(d.busTrend,'busTrend','#d18a00','명');
+  renderTrend(d.subwayTrend,'subwayTrend','#2878c7','명');
+  renderHome(d.homeDongRank.dongs,'avgAll');
+  document.getElementById('homeMetric').addEventListener('change',e=>renderHome(d.homeDongRank.dongs,e.target.value));
+ }).catch(()=>{document.querySelector('main').insertAdjacentHTML('afterbegin','<div class="note">통계 자료를 불러오지 못했습니다. 배포 페이지를 새로고침해 주세요.</div>')});
+})();
+</script>
+</body>
+</html>

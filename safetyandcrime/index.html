@@ -57,14 +57,14 @@ h2{font-size:14px;margin:0 0 9px}
     <h2>현재 보기 요약</h2>
     <div class="stats">
       <div class="stat"><b id="statLinks">—</b><span>심야 보행 흐름 링크</span></div>
-      <div class="stat"><b id="statGaps">—</b><span id="statGapLabel">현재 기준 공백 링크</span></div>
+      <div class="stat"><b id="statGaps">—</b><span id="statGapLabel">현재 기준 취약 링크</span></div>
       <div class="stat"><b id="statPct">—</b><span>전체 링크 중 비율</span></div>
-      <div class="stat"><b id="statHigh">—</b><span>상위 보행량 공백 링크</span></div>
+      <div class="stat"><b id="statHigh">—</b><span>상위 보행량 취약 링크</span></div>
     </div>
     <div class="section">
-      <div class="control-label">공백을 어떤 기준으로 볼까요?</div>
+      <div class="control-label">어떤 취약 기준으로 볼까요?</div>
       <div class="mode-list">
-        <button class="mode-btn" data-mode="environment" aria-pressed="true">환경시설 공백 · 같은 보행 링크에 CCTV와 보안등이 모두 없음</button>
+        <button class="mode-btn" data-mode="environment" aria-pressed="true">환경시설 취약 · 주요 링크 중 CCTV 없음 + 보안등 밀도 낮음</button>
         <button class="mode-btn" data-mode="direct" aria-pressed="false">직접 도움시설 거리 · 비상벨 또는 안심지킴이집까지 기준거리 초과</button>
         <button class="mode-btn" data-mode="flow" aria-pressed="false">보행량 흐름 · 보행량이 많은 길을 굵게 표시</button>
       </div>
@@ -83,7 +83,7 @@ h2{font-size:14px;margin:0 0 9px}
       <div class="control-label">지도 레이어</div>
       <div class="layer-list" id="layerList">
         <label class="layer-row"><input type="checkbox" data-layer="routes" checked><span class="legend-line" style="border-color:#168f83"></span>모델 보행량 링크 <span class="n" id="countRoutes"></span></label>
-        <label class="layer-row"><input type="checkbox" data-layer="gaps" checked><span class="legend-line" style="border-color:#e64a68"></span>공백 링크 <span class="n" id="countGaps"></span></label>
+        <label class="layer-row"><input type="checkbox" data-layer="gaps" checked><span class="legend-line" style="border-color:#e64a68"></span>취약 링크 <span class="n" id="countGaps"></span></label>
         <label class="layer-row"><input type="checkbox" data-layer="nodes"><span class="swatch" style="background:#243c4a"></span>모델 링크 노드(끝점) <span class="n" id="countNodes"></span></label>
         <label class="layer-row"><input type="checkbox" data-layer="busDemand" checked><span class="transport-mini bus" aria-label="버스 아이콘">D</span>10월 버스 하차 수요 <span class="n" id="countBusDemand"></span></label>
         <label class="layer-row"><input type="checkbox" data-layer="nightOps"><span class="transport-mini bus" aria-label="버스 아이콘">O</span>11월 운행 관측 정류장 <span class="n" id="countNightOps"></span></label>
@@ -94,11 +94,11 @@ h2{font-size:14px;margin:0 0 9px}
         <label class="layer-row"><input type="checkbox" data-layer="safe_house" checked><span class="swatch" style="background:#d24f7f"></span>안심지킴이집 <span class="n">51</span></label>
         <label class="layer-row"><input type="checkbox" data-layer="police" checked><span class="swatch" style="background:#5369b2"></span>지구대·파출소 <span class="n">6</span></label>
       </div>
-      <div class="small" style="margin-top:7px">빨간 선이 선택한 기준의 공백 링크입니다. 청록 선은 기존 모델 보행량 링크입니다. 정류장 수요·운행 관측은 서로 다른 기간의 별도 자료입니다.</div>
+      <div class="small" style="margin-top:7px">빨간 선이 선택한 기준의 취약 링크입니다. 청록 선은 기존 모델 보행량 링크입니다. 정류장 수요·운행 관측은 서로 다른 기간의 별도 자료입니다.</div>
     </div>
     <div class="section">
-      <div class="control-label">공백 판정 읽는 법</div>
-      <div class="small"><b>환경시설:</b> 최신 UNA 링크 데이터의 cctv_n=0 및 light_n=0인 보행 링크. 시설 점 자료와 공백 계산의 원천이 같은 분석 패키지입니다.<br><b>직접 도움시설:</b> 현재 지도 데이터의 비상벨·안심지킴이집까지 최신 보행망을 따라 계산한 최단거리. 시설을 가장 가까운 보행 링크에 연결할 때의 오차가 포함될 수 있습니다.<br><b>보행량:</b> 링크별 모델 보행량이며, 서로 다른 링크의 값을 더하면 같은 사람이 여러 링크에서 반복 집계될 수 있어 총 이용자 수로 해석하지 않습니다.</div>
+      <div class="control-label">취약 링크 판정 읽는 법</div>
+      <div class="small"><b>환경시설:</b> UNA 사전 판정(environment_gap)을 표시합니다. 193개는 모두 주요 링크이며 CCTV 0개이고, 그중 110개에는 보안등 기록이 있습니다. 자료는 보안등 밀도 약 12개/100m 기준을 시사하지만 원본 분류 스크립트가 없어 정확한 임계값은 확인이 필요합니다. 따라서 ‘CCTV와 보안등 모두 0’으로 해석하지 않습니다.<br><b>직접 도움시설:</b> 현재 지도 데이터의 비상벨·안심지킴이집까지 최신 보행망을 따라 계산한 최단거리. 시설을 가장 가까운 보행 링크에 연결할 때의 오차가 포함될 수 있습니다.<br><b>보행량:</b> 링크별 모델 보행량이며, 서로 다른 링크의 값을 더하면 같은 사람이 여러 링크에서 반복 집계될 수 있어 총 이용자 수로 해석하지 않습니다.</div>
       <details class="sources">
         <summary>자료 출처·가공 정보</summary>
         <div>
@@ -114,8 +114,8 @@ h2{font-size:14px;margin:0 0 9px}
     </div>
   </aside>
   <main id="map">
-    <div class="map-top"><b>관악구 · 심야 귀가 보행</b><br>빨강=선택한 기준의 공백 링크 · 청록=모델 보행량 링크 · 굵을수록 보행량이 큼</div>
-    <div class="map-legend" id="legend"><b>범례</b><br><span class="legend-line" style="border-color:#e64a68"></span>공백 링크<br><span class="legend-line" style="border-color:#168f83"></span>모델 보행량 링크<br><span class="swatch" style="background:#d18a00;margin-right:5px"></span>10월 버스 하차<br><span class="swatch" style="background:#8149bb;margin-right:5px"></span>11월 운행 관측<br><span class="swatch" style="background:#2878c7;margin-right:5px"></span>검증된 2호선역</div>
+    <div class="map-top"><b>관악구 · 심야 귀가 보행</b><br>빨강=선택한 기준의 취약 링크 · 청록=모델 보행량 링크 · 굵을수록 보행량이 큼</div>
+    <div class="map-legend" id="legend"><b>범례</b><br><span class="legend-line" style="border-color:#e64a68"></span>취약 링크<br><span class="legend-line" style="border-color:#168f83"></span>모델 보행량 링크<br><span class="swatch" style="background:#d18a00;margin-right:5px"></span>10월 버스 하차<br><span class="swatch" style="background:#8149bb;margin-right:5px"></span>11월 운행 관측<br><span class="swatch" style="background:#2878c7;margin-right:5px"></span>검증된 2호선역</div>
   </main>
 </div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -156,7 +156,7 @@ h2{font-size:14px;margin:0 0 9px}
     $('statGaps').textContent=gaps.length.toLocaleString();
     $('statPct').textContent=total?pct(gaps.length/total):'—';
     $('statHigh').textContent=high.length.toLocaleString();
-    $('statGapLabel').textContent=state.mode==='environment'?'환경시설 공백 링크':state.mode==='direct'?'직접 도움시설 공백 링크':'상위 보행량 링크';
+    $('statGapLabel').textContent=state.mode==='environment'?'환경시설 취약 링크':state.mode==='direct'?'직접 도움시설 기준 초과 링크':'상위 보행량 링크';
     $('thresholdBlock').style.opacity=state.mode==='direct'?'1':'.48';
     $('thresholdBlock').style.pointerEvents=state.mode==='direct'?'auto':'none';
     $('statHigh').parentElement.querySelector('span').textContent='공백 중 상위 보행량 링크';

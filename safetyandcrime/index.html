@@ -102,7 +102,7 @@ h2{font-size:14px;margin:0 0 9px}
       <details class="sources">
         <summary>자료 출처·가공 정보</summary>
         <div>
-          보행 링크·정류장·환경 공백: 관악구 UNA 팀원 전달 패키지(2026-12-05), QGIS 내보내기, 2026년 10월 23·00·01시 하루 평균 하차량, β=0.003.<br>
+          보행 링크·정류장·환경 취약 판정: 관악구 UNA 팀원 전달 패키지(2026-12-05), QGIS 내보내기, 2026년 10월 23·00·01시 하루 평균 하차량, β=0.003.<br>
           CCTV·보안등 점: 같은 UNA 패키지의 06_CCTV 및 06_조명 레이어.<br>
           비상벨: 행정안전부 전국 안전비상벨 표준데이터에서 서울 자료 추출 및 좌표 보완 후보. 안심지킴이집: 전국 표준데이터 중 지도 가공본. 경찰: 경찰청 주소자료 좌표변환본.<br>
           새 버스 하차수요: 2026년 10월 검증 315개 정류장, 월 누적 23·00·01시 합계. 심야버스 운행 관측: 2026-11-09~15 양의 운행 이벤트가 확인된 468개 관악구 정류장(승하차 인원 아님).<br>
@@ -143,7 +143,7 @@ h2{font-size:14px;margin:0 0 9px}
     return {renderer:renderer,color:color,weight:1.25+2.6*q/100,opacity:0.45+0.5*q/100,lineCap:'round',lineJoin:'round'}
   }
   function routePopup(p){
-    const gapEnv=isEnvGap(p)?'공백 링크':'CCTV 또는 보안등 확인';
+    const gapEnv=isEnvGap(p)?'환경시설 취약 링크':'CCTV 또는 보안등 확인';
     return '<b>보행 링크 '+safe(p.link_id)+'</b><br>모델 보행량: '+safe(p.flow)+' 명/일 · 등급 '+safe(p.flow_class||'정보 없음')+
       '<br>환경시설 판정: '+gapEnv+'<br>CCTV '+safe(p.cctv_n||0)+'개 · 보안등 '+safe(p.light_n||0)+'개/기록'+
       '<br>가까운 직접 도움시설: '+safe(p.direct_help_near_m)+'m ('+safe(p.direct_help_nearest_type||'')+')';
@@ -159,7 +159,7 @@ h2{font-size:14px;margin:0 0 9px}
     $('statGapLabel').textContent=state.mode==='environment'?'환경시설 취약 링크':state.mode==='direct'?'직접 도움시설 기준 초과 링크':'상위 보행량 링크';
     $('thresholdBlock').style.opacity=state.mode==='direct'?'1':'.48';
     $('thresholdBlock').style.pointerEvents=state.mode==='direct'?'auto':'none';
-    $('statHigh').parentElement.querySelector('span').textContent='공백 중 상위 보행량 링크';
+    $('statHigh').parentElement.querySelector('span').textContent='취약 링크 중 상위 보행량';
     if(state.mode==='flow'){
       $('statGaps').textContent='—';$('statPct').textContent='—';$('statHigh').textContent=routes.filter(f=>Number((f.properties||{}).flow_pct||0)>=75).length.toLocaleString();
     }

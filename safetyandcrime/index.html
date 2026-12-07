@@ -125,7 +125,7 @@ h2{font-size:14px;margin:0 0 9px}
   const labels={cctv:'방범 CCTV',security_light:'보안등',emergency_bell:'안전비상벨',safe_house:'안심지킴이집',police:'지구대·파출소'};
   const map=L.map('map',{preferCanvas:true,zoomControl:true}).setView([37.47,126.94],13);
   const renderer=L.canvas({padding:0.4});
-  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,opacity:0.45,attribution:'© OpenStreetMap contributors'}).addTo(map);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,opacity:0.9,attribution:'© OpenStreetMap contributors'}).addTo(map);
   const state={mode:'environment',threshold:50,visible:{routes:true,gaps:true,nodes:false,busDemand:true,nightOps:false,verifiedSubway:true,cctv:false,security_light:false,emergency_bell:true,safe_house:true,police:true}};
   let routes=[],facilities=[],nodes=[],routeLayer=null,gapLayer=null,nodeLayer=null,boundaryLayer=null;
   const pointLayers={}; const stopLayers={};

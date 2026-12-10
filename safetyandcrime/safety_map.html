@@ -13,7 +13,7 @@ h1{font-size:20px;margin:0 0 4px}.subtitle{font-size:12px;color:var(--muted)}.to
 .note{background:#17241f;border:1px solid #29443b;border-radius:10px;padding:11px 12px;color:#c5ddd5;font-size:11px;line-height:1.55;margin-bottom:11px}.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0 14px}.stat{border:1px solid var(--line);background:#0c1217;border-radius:10px;padding:9px 10px;min-height:60px}.stat b{display:block;font-size:18px;line-height:1.1;font-variant-numeric:tabular-nums;color:#f4f7f8}.stat span{font-size:10px;color:var(--muted)}
 .section{border-top:1px solid #26333b;padding:13px 0}.control-label{font-size:11px;color:#bdc9cf;margin-bottom:6px;font-weight:700}.choices{display:flex;gap:6px;flex-wrap:wrap}.choice{border:1px solid #36454e;background:#151e24;color:#dbe5e9;border-radius:8px;padding:7px 9px;font-size:11px;cursor:pointer}.choice[aria-pressed="true"]{background:#143b34;border-color:#45c6a8;color:#96f1d9;font-weight:700}
 .thresholds{display:flex;gap:6px}.threshold{flex:1;border:1px solid #36454e;background:#151e24;color:#dbe5e9;border-radius:8px;padding:7px 3px;font-size:11px;cursor:pointer}.threshold[aria-pressed="true"]{background:#39434b;color:#fff;border-color:#687984}
-.layer-list{display:grid;gap:5px}.layer-row{display:flex;align-items:center;gap:8px;border:1px solid #2b3942;background:#0c1318;border-radius:8px;padding:7px 8px;font-size:11px;cursor:pointer}.layer-row input{accent-color:#56ddc0}.layer-row .n{margin-left:auto;color:#a1b0b8;font-variant-numeric:tabular-nums}.swatch{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}.line-swatch{display:inline-block;width:20px;border-top:3px solid;vertical-align:middle}
+.layer-list{display:grid;gap:5px}.layer-row{display:flex;align-items:center;gap:8px;border:1px solid #2b3942;background:#0c1318;border-radius:8px;padding:7px 8px;font-size:11px;cursor:pointer}.layer-row input{accent-color:#56ddc0}.layer-row .n{margin-left:auto;color:#a1b0b8;font-variant-numeric:tabular-nums}.layer-number{display:grid;place-items:center;min-width:18px;height:18px;border-radius:6px;background:#1a2a31;color:#b6d7d4;font-size:10px;font-weight:800;flex:none}.layer-number.n1{color:#c3acef;background:#2e2540}.layer-number.n2{color:#eea7b6;background:#3d2630}.swatch{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}.line-swatch{display:inline-block;width:20px;border-top:3px solid;vertical-align:middle}
 .small{font-size:10px;color:#9eafb8;line-height:1.55}.details{margin-top:8px;border:1px solid var(--line);border-radius:9px;font-size:10px;color:#b4c2c8;background:#0c1318}.details summary{padding:9px;cursor:pointer;font-weight:700}.details div{padding:0 10px 10px;line-height:1.6}
 #map{height:100%;min-height:600px;background:#070a0d}.leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.86) saturate(.65) contrast(.9)}.map-top{position:absolute;z-index:500;top:12px;left:64px;background:#10181eef;border:1px solid #35434c;color:#eef3f5;border-radius:9px;padding:8px 11px;box-shadow:0 4px 18px #0008;font-size:11px;line-height:1.45}.map-legend{position:absolute;z-index:500;right:12px;bottom:18px;background:#10181eef;border:1px solid #35434c;color:#eef3f5;border-radius:9px;padding:9px 11px;box-shadow:0 4px 18px #0008;font-size:10px;line-height:1.65}
 .leaflet-marker-icon.glass-stop-icon{background:transparent;border:0}
@@ -71,20 +71,26 @@ h1{font-size:20px;margin:0 0 4px}.subtitle{font-size:12px;color:var(--muted)}.to
       <div class="small" style="margin-top:6px">비상벨·안심지킴이집·지구대/파출소 중 가장 가까운 시설을 기준으로 합니다. 보행링크 중앙점과 시설 사이 직선거리 비교이며, 공식 안전기준은 아닙니다.</div>
     </div>
     <div class="section">
-      <div class="control-label">지도 레이어</div>
+      <div class="control-label">분석 레이어 · 0 / 1 / 2</div>
+      <div class="small" style="margin:0 0 8px">1·2번은 0번 보행로 중 선택한 시설 기준에 취약한 링크만 겹쳐 보여줍니다. 비교하려는 레이어만 켜세요.</div>
       <div class="layer-list">
-        <label class="layer-row"><input type="checkbox" data-layer="routes" checked><span class="line-swatch" id="routeSwatch" style="border-color:#56ddc0"></span>선택 수단 모델 보행링크 <span class="n" id="countRoutes"></span></label>
-        <label class="layer-row"><input type="checkbox" data-layer="gaps" checked><span class="line-swatch" style="border-color:#e67891;border-top-style:dashed"></span>환경시설 취약 링크 <span class="n" id="countGaps"></span></label>
-        <label class="layer-row"><input type="checkbox" data-layer="directGaps" checked><span class="line-swatch" style="border-color:#ae92e8;border-top-style:dotted"></span>직접 도움시설 취약 링크 <span class="n" id="countDirectGaps"></span></label>
-        <label class="layer-row"><input type="checkbox" data-layer="busStops" checked><span class="swatch" style="background:#ffc15c"></span>UNA 버스 출발 정류장 <span class="n">1,173</span></label>
-        <label class="layer-row"><input type="checkbox" data-layer="subwayStops" checked><span class="swatch" style="background:#6eaaff"></span>UNA 지하철 출발역 <span class="n">27</span></label>
+        <label class="layer-row"><input type="checkbox" data-layer="routes" checked><span class="layer-number">0</span><span class="line-swatch" id="routeSwatch" style="border-color:#72cbb9"></span>보행로 · 심야 귀가 흐름 <span class="n" id="countRoutes"></span></label>
+        <label class="layer-row"><input type="checkbox" data-layer="directGaps"><span class="layer-number n1">1</span><span class="line-swatch" style="border-color:#ae92e8;border-top-style:dotted"></span>보행로 중 직접안전시설 공백 <span class="n" id="countDirectGaps"></span></label>
+        <label class="layer-row"><input type="checkbox" data-layer="gaps"><span class="layer-number n2">2</span><span class="line-swatch" style="border-color:#e67891;border-top-style:dashed"></span>보행로 중 환경안전시설 공백 <span class="n" id="countGaps"></span></label>
+      </div>
+    </div>
+    <details class="details">
+      <summary>참고 위치 표시 · 정류장/안전시설</summary>
+      <div><div class="layer-list">
+        <label class="layer-row"><input type="checkbox" data-layer="busStops"><span class="swatch" style="background:#ffc15c"></span>UNA 버스 출발 정류장 <span class="n">1,173</span></label>
+        <label class="layer-row"><input type="checkbox" data-layer="subwayStops"><span class="swatch" style="background:#6eaaff"></span>UNA 지하철 출발역 <span class="n">27</span></label>
         <label class="layer-row"><input type="checkbox" data-layer="cctv"><span class="swatch" style="background:#ff786f"></span>CCTV 위치 <span class="n" id="countCctv"></span></label>
         <label class="layer-row"><input type="checkbox" data-layer="security_light"><span class="swatch" style="background:#ffd166"></span>보안등 위치 <span class="n" id="countLight"></span></label>
         <label class="layer-row"><input type="checkbox" data-layer="emergency_bell"><span class="swatch" style="background:#50d6df"></span>안전비상벨 위치 <span class="n" id="countBell"></span></label>
         <label class="layer-row"><input type="checkbox" data-layer="safe_house"><span class="swatch" style="background:#ff7da7"></span>안심지킴이집 위치 <span class="n" id="countHouse"></span></label>
         <label class="layer-row"><input type="checkbox" data-layer="police"><span class="swatch" style="background:#9b9cff"></span>지구대·파출소 위치 <span class="n" id="countPolice"></span></label>
-      </div>
-    </div>
+      </div></div>
+    </details>
     <details class="details">
       <summary>분석 설정과 확인 결과</summary>
       <div>
@@ -103,7 +109,7 @@ h1{font-size:20px;margin:0 0 4px}.subtitle{font-size:12px;color:var(--muted)}.to
   </aside>
   <main id="map">
     <div class="map-top"><b>관악구 · 심야 귀가 보행 시나리오</b><br><span id="mapHint">청록 실선=버스+지하철 흐름 · 분홍 점선=선택한 시설 근접 공백</span><br><span class="small">선을 눌러 링크별 흐름과 최근접 시설 거리를 확인하세요.</span></div>
-    <div class="map-legend"><b>범례</b><br><span class="line-swatch" id="legendFlow" style="border-color:#72cbb9"></span>모델 보행흐름<br><span class="line-swatch" style="border-color:#e67891;border-top-style:dashed"></span>환경시설 취약 링크<br><span class="line-swatch" style="border-color:#ae92e8;border-top-style:dotted"></span>직접 도움시설 취약 링크<br><span class="swatch" style="background:#ffc15c;margin-right:5px"></span>버스 정류장<br><span class="swatch" style="background:#6eaaff;margin-right:5px"></span>지하철역</div>
+    <div class="map-legend"><b>범례</b><br><span class="line-swatch" id="legendFlow" style="border-color:#72cbb9"></span>0 보행로<br><span class="line-swatch" style="border-color:#ae92e8;border-top-style:dotted"></span>1 직접안전시설 공백<br><span class="line-swatch" style="border-color:#e67891;border-top-style:dashed"></span>2 환경안전시설 공백</div>
   </main>
 </div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -114,7 +120,7 @@ h1{font-size:20px;margin:0 0 4px}.subtitle{font-size:12px;color:var(--muted)}.to
   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,opacity:.92,attribution:'© OpenStreetMap contributors'}).addTo(map);
   const palette={cctv:'#ff786f',security_light:'#ffd166',emergency_bell:'#50d6df',safe_house:'#ff7da7',police:'#9b9cff'};
   const label={cctv:'CCTV',security_light:'보안등',emergency_bell:'안전비상벨',safe_house:'안심지킴이집',police:'지구대·파출소'};
-  const state={flow:'combined',gap:'both',threshold:25,directThreshold:200,visible:{routes:true,gaps:true,directGaps:true,busStops:true,subwayStops:true,cctv:false,security_light:false,emergency_bell:false,safe_house:false,police:false}};
+  const state={flow:'combined',gap:'both',threshold:25,directThreshold:200,visible:{routes:true,gaps:false,directGaps:false,busStops:false,subwayStops:false,cctv:false,security_light:false,emergency_bell:false,safe_house:false,police:false}};
   let routes=[],facilities=[],stops=[],routeLayer=null,routeGlowLayer=null,gapLayer=null,gapGlowLayer=null,directGapLayer=null,directGapGlowLayer=null,boundaryLayer=null;const layers={};
   const $=id=>document.getElementById(id);
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}

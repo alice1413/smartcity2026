@@ -1,135 +1,17 @@
-<!doctype html>
-<html lang="ko">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>관악 심야귀가 보행흐름 · 안전시설 근접 공백</title>
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<style>
-:root{--ink:#172b3a;--muted:#60717c;--line:#dce5e9;--teal:#168f83;--red:#e64a68;--bg:#f4f7f8}
-*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg);font-family:system-ui,"Malgun Gothic",sans-serif}
-.top{min-height:74px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 20px;background:#fff;border-bottom:1px solid var(--line)}
-h1{font-size:20px;margin:0 0 4px}.subtitle{font-size:12px;color:var(--muted)}.top nav{display:flex;gap:14px;flex-wrap:wrap}.top a{font-size:12px;color:#087f8c;text-decoration:none;font-weight:700}
-.layout{height:calc(100vh - 74px);min-height:600px;display:grid;grid-template-columns:370px minmax(0,1fr)}.side{overflow:auto;background:#fff;border-right:1px solid var(--line);padding:15px}
-h2{font-size:14px;margin:0 0 9px}.note{background:#eff6f5;border-radius:10px;padding:11px 12px;color:#455e67;font-size:11px;line-height:1.55;margin-bottom:11px}
-.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0 14px}.stat{border:1px solid var(--line);border-radius:10px;padding:9px 10px;min-height:60px}.stat b{display:block;font-size:18px;line-height:1.1;font-variant-numeric:tabular-nums}.stat span{font-size:10px;color:var(--muted)}
-.section{border-top:1px solid #e7edef;padding:13px 0}.control-label{font-size:11px;color:#536975;margin-bottom:6px;font-weight:700}
-.choices{display:flex;gap:6px;flex-wrap:wrap}.choice{border:1px solid #d6e0e4;background:#fff;color:#29424c;border-radius:8px;padding:7px 9px;font-size:11px;cursor:pointer}.choice[aria-pressed="true"]{background:#e7f4f2;border-color:#5eb5a8;color:#12685f;font-weight:700}
-.thresholds{display:flex;gap:6px}.threshold{flex:1;border:1px solid #d6e0e4;background:#fff;color:#29424c;border-radius:8px;padding:7px 3px;font-size:11px;cursor:pointer}.threshold[aria-pressed="true"]{background:#243c4a;color:#fff;border-color:#243c4a}
-.layer-list{display:grid;gap:5px}.layer-row{display:flex;align-items:center;gap:8px;border:1px solid #e4eaed;border-radius:8px;padding:7px 8px;font-size:11px;cursor:pointer}.layer-row input{accent-color:#168f83}.layer-row .n{margin-left:auto;color:#70808a;font-variant-numeric:tabular-nums}
-.swatch{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}.line-swatch{display:inline-block;width:20px;border-top:3px solid;vertical-align:middle}
-.small{font-size:10px;color:var(--muted);line-height:1.55}.details{margin-top:8px;border:1px solid var(--line);border-radius:9px;font-size:10px;color:#566b75}.details summary{padding:9px;cursor:pointer;font-weight:700}.details div{padding:0 10px 10px;line-height:1.6}
-#map{height:100%;min-height:600px;background:#e9eff1}.map-top{position:absolute;z-index:500;top:12px;left:64px;background:#fffffff2;border:1px solid #d5e0e5;border-radius:9px;padding:8px 11px;box-shadow:0 2px 10px #18334520;font-size:11px;line-height:1.45}.map-legend{position:absolute;z-index:500;right:12px;bottom:18px;background:#fffffff2;border:1px solid var(--line);border-radius:9px;padding:9px 11px;box-shadow:0 2px 10px #18334520;font-size:10px;line-height:1.65}
-.leaflet-popup-content{font-size:11px;line-height:1.55}
-@media(max-width:820px){.layout{height:auto;min-height:0;display:flex;flex-direction:column}.side{max-height:45vh;order:2;border-right:0;border-top:1px solid var(--line)}#map{height:55vh;min-height:390px;order:1}.top{align-items:flex-start;flex-direction:column}.top h1{font-size:17px}}
-</style>
-</head>
-<body>
-<header class="top">
-  <div><h1>관악 심야귀가 보행흐름 · 안전시설 근접 공백</h1><div class="subtitle">정류장 하차 수요를 주거지에 배분한 보행흐름을 버스 200m·지하철 800m 시나리오로 비교합니다.</div></div>
-  <nav><a href="./demand_context.html">심야 수요·통계 ↗</a><a href="./crime_context.html">범죄 맥락 ↗</a><a href="./walk_safety_previous_20261207.html">이전 직접도움시설 지도 ↗</a></nav>
-</header>
-<div class="layout">
-  <aside class="side">
-    <div class="note"><b>새 UNA 분석</b> 관악 보행망에서 버스 하차 귀가를 200m, 지하철 하차 귀가를 800m 반경으로 각각 배분했습니다. 두 결과는 노선별 링크 흐름으로 구분해 볼 수 있습니다.</div>
-    <div class="stats">
-      <div class="stat"><b id="statLinks">—</b><span id="statFlowLabel">선택한 수단의 흐름 링크</span></div>
-      <div class="stat"><b id="statGaps">—</b><span id="statGapLabel">선택한 기준의 취약 링크</span></div>
-      <div class="stat"><b id="statPct">—</b><span>선택 수단의 흐름 링크 중 비율</span></div>
-      <div class="stat"><b>1,173 · 27</b><span>분석 출발지 · 버스 정류장 / 지하철역</span></div>
-    </div>
-    <div class="section">
-      <div class="control-label">어떤 귀가 흐름을 볼까요?</div>
-      <div class="choices">
-        <button class="choice" data-flow="combined" aria-pressed="true">버스+지하철</button>
-        <button class="choice" data-flow="bus" aria-pressed="false">버스 200m</button>
-        <button class="choice" data-flow="subway" aria-pressed="false">지하철 800m</button>
-      </div>
-      <div class="small" style="margin-top:6px">버스·지하철 흐름은 서로 다른 반경과 모형에서 계산했습니다. 합산 보행량은 링크별 추정량의 합으로, 고유 인원수나 실제 보행량이 아닙니다.</div>
-    </div>
-    <div class="section">
-      <div class="control-label">어떤 환경시설 근접 공백을 볼까요?</div>
-      <div class="choices">
-        <button class="choice" data-gap="cctv" aria-pressed="false">CCTV</button>
-        <button class="choice" data-gap="light" aria-pressed="false">보안등</button>
-        <button class="choice" data-gap="both" aria-pressed="true">둘 다 없음</button>
-      </div>
-      <div class="control-label" style="margin-top:10px">보행링크에서 시설까지 직선거리 기준</div>
-      <div class="thresholds">
-        <button class="threshold" data-threshold="10" aria-pressed="false">10m</button>
-        <button class="threshold" data-threshold="25" aria-pressed="true">25m</button>
-        <button class="threshold" data-threshold="50" aria-pressed="false">50m</button>
-      </div>
-      <div class="small" style="margin-top:6px">공식 시설 성능 기준이 아닌 비교 시나리오입니다. ‘둘 다 없음’은 선택 거리 안에 CCTV와 보안등이 모두 없는 보행링크입니다. 실제 촬영 범위·조도·가시성을 뜻하지 않습니다.</div>
-    </div>
-    <div class="section">
-      <div class="control-label">지도 레이어</div>
-      <div class="layer-list">
-        <label class="layer-row"><input type="checkbox" data-layer="routes" checked><span class="line-swatch" id="routeSwatch" style="border-color:#168f83"></span>선택 수단 모델 보행링크 <span class="n" id="countRoutes"></span></label>
-        <label class="layer-row"><input type="checkbox" data-layer="gaps" checked><span class="line-swatch" style="border-color:#e64a68"></span>선택 기준 취약 링크 <span class="n" id="countGaps"></span></label>
-        <label class="layer-row"><input type="checkbox" data-layer="busStops" checked><span class="swatch" style="background:#d18a00"></span>UNA 버스 출발 정류장 <span class="n">1,173</span></label>
-        <label class="layer-row"><input type="checkbox" data-layer="subwayStops" checked><span class="swatch" style="background:#2878c7"></span>UNA 지하철 출발역 <span class="n">27</span></label>
-        <label class="layer-row"><input type="checkbox" data-layer="cctv"><span class="swatch" style="background:#c64d48"></span>CCTV 위치 <span class="n" id="countCctv"></span></label>
-        <label class="layer-row"><input type="checkbox" data-layer="security_light"><span class="swatch" style="background:#dfa82a"></span>보안등 위치 <span class="n" id="countLight"></span></label>
-        <label class="layer-row"><input type="checkbox" data-layer="emergency_bell"><span class="swatch" style="background:#168f91"></span>안전비상벨 위치 <span class="n" id="countBell"></span></label>
-        <label class="layer-row"><input type="checkbox" data-layer="safe_house"><span class="swatch" style="background:#d24f7f"></span>안심지킴이집 위치 <span class="n" id="countHouse"></span></label>
-        <label class="layer-row"><input type="checkbox" data-layer="police"><span class="swatch" style="background:#5369b2"></span>지구대·파출소 위치 <span class="n" id="countPolice"></span></label>
-      </div>
-    </div>
-    <details class="details">
-      <summary>분석 설정과 확인 결과</summary>
-      <div>
-        <b>재배분 반경과 검증</b><br>
-        버스 1,173개 출발지 · 200m · β=0.0. β=0~0.0075에서 동별 예측 순위상관은 모두 ρ=0.644이며, 이 자료만으로 β를 구분하기 어렵습니다.<br>
-        지하철 27개 출발지 · 800m · β=0.004. 동별 예측 순위상관은 ρ=0.622입니다. 두 상관은 21개 행정동의 모든 수단 귀가 이동과 비교한 결과이며, 인과효과나 개별 보행자 예측이 아닙니다. 인구만 사용한 기준선 ρ=0.779보다 낮습니다.<br><br>
-        <b>보행망과 정류장 좌표 QA</b><br>
-        새 네트워크 33,469개 링크는 좌표 연결 기준 1개 연결망으로 확인했습니다. network_join_report의 51개 후보 연결은 자동 승인되지 않았고, 후보 거리 최댓값은 약 612m입니다. 버스·지하철 정류장 UID 1,200개는 지도 점과 모두 연결됐습니다. 보행망 스냅거리는 버스 중앙값 3.5m·최대 36.5m, 지하철 중앙값 9.5m·최대 43.2m입니다. 수십 m 떨어진 스냅점은 개별 확인이 필요합니다.<br><br>
-        <b>환경시설 공백 정의</b><br>
-        각 보행링크와 시설 점 사이 최소 직선거리를 EPSG:5179에서 계산했습니다. 10m·25m·50m는 탐색용 가정이며 공식 안전기준이 아닙니다. 현재 수치는 선택 수단의 모델 흐름이 양수인 링크만 분모에 넣습니다. CCTV·보안등 위치는 운영상태, 카메라 시야, 조도 범위를 보장하지 않습니다.<br><br>
-        <b>25m, 버스+지하철 기준</b><br>
-        모델 흐름 링크 22,475개 중 CCTV가 25m 밖인 링크 16,201개, 보안등이 25m 밖인 링크 14,950개, 둘 다 25m 밖인 링크 13,585개(60.4%)입니다. 링크별 보행흐름 값은 같은 사람이 여러 링크에서 반복될 수 있습니다.
-      </div>
-    </details>
-    <div id="loadError" class="note" style="display:none;background:#fff1f1;color:#8c2937;margin-top:10px"></div>
-  </aside>
-  <main id="map">
-    <div class="map-top"><b>관악구 · 심야 귀가 보행 시나리오</b><br><span id="mapHint">청록=버스+지하철 흐름 · 빨강=선택한 시설 근접 공백</span><br><span class="small">선을 눌러 링크별 흐름과 최근접 시설 거리를 확인하세요.</span></div>
-    <div class="map-legend"><b>범례</b><br><span class="line-swatch" id="legendFlow" style="border-color:#168f83"></span>모델 보행흐름<br><span class="line-swatch" style="border-color:#e64a68"></span>선택 기준 취약 링크<br><span class="swatch" style="background:#d18a00;margin-right:5px"></span>버스 정류장<br><span class="swatch" style="background:#2878c7;margin-right:5px"></span>지하철역</div>
-  </main>
-</div>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>범죄 통계로 보는 배경</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f4f7f8;color:#172b3a;font-family:system-ui,"Malgun Gothic",sans-serif}.top{background:white;border-bottom:1px solid #dce5e9;padding:15px 24px}.top a{color:#087f8c;text-decoration:none;font-size:13px;font-weight:700}.wrap{max-width:1100px;margin:0 auto;padding:30px 24px}.eyebrow{color:#087f8c;font-size:12px;font-weight:700}h1{font-size:29px;margin:8px 0}.lead{color:#536775;line-height:1.7;max-width:850px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0}.card,.panel{background:white;border:1px solid #dce5e9;border-radius:12px;padding:17px}.card small{color:#617482}.num{font-size:27px;font-weight:750;margin-top:6px}.panel{margin:14px 0}.panel h2{font-size:17px;margin:0 0 14px}.bars{display:grid;gap:9px}.row{display:grid;grid-template-columns:minmax(130px,220px) 1fr 75px;gap:10px;align-items:center;font-size:13px}.track{height:12px;background:#edf1f3;border-radius:8px;overflow:hidden}.bar{height:100%;background:#338e8d;border-radius:8px}.value{text-align:right;font-variant-numeric:tabular-nums}.cols{display:grid;grid-template-columns:1.15fr .85fr;gap:14px}.note{padding:15px 17px;border-radius:10px;background:#eaf3f2;color:#405b66;font-size:13px;line-height:1.7}.source{font-size:12px;color:#62727b;line-height:1.7;margin-top:18px}.tabs{display:flex;gap:16px;margin-top:7px}.tabs a{font-size:13px;color:#087f8c;text-decoration:none;font-weight:600}@media(max-width:750px){.wrap{padding:22px 16px}.cards{grid-template-columns:1fr}.cols{grid-template-columns:1fr}.row{grid-template-columns:105px 1fr 65px}.num{font-size:23px}}
+</style></head><body><header class="top" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap"><div><strong>서울 야간보행 안전공백 지도</strong><div class="sub">01 · 서울시 5대 범죄 발생현황</div></div><nav style="display:flex;gap:8px;flex-wrap:wrap"><a href="./index.html">01 범죄 현황</a><a href="./safety_map.html">02 보행·안전시설</a><a href="./scenario1.html">03 보강 시나리오</a><a href="./scenario2.html">04 시나리오 2</a></nav></header>
+<main class="wrap"><div class="eyebrow">01 · 문제 배경</div><h1>범죄 통계로 보는 야간보행 안전의 배경</h1><p class="lead">서울시 5대 범죄의 연도별 발생 건수와 장소 유형을 요약했습니다. 이 통계는 서울 전체의 배경을 설명하기 위한 자료이며, 개별 동네의 위험도나 특정 시설의 범죄 예방 효과를 보여주지는 않습니다.</p>
+<section class="cards"><div class="card"><small>분석 대상</small><div class="num">5대 범죄</div><small>살인 · 강도 · 절도 · 강간·강제추행 · 폭력</small></div><div class="card"><small>가장 최근 연도</small><div class="num">2024년</div><small>자료 수록 기간: 2013–2024년</small></div><div class="card"><small>2024년 발생 건수 합계</small><div class="num">80,819건</div><small>서울시 전체, 범죄 유형별 합산</small></div></section>
+<div class="cols"><section class="panel"><h2>서울시 5대 범죄 발생 건수 변화</h2><div id="trend" class="bars"></div><p class="source">연도별 합계. 한 해의 발생 건수를 장소 유형별로 집계한 자료를 합산했습니다.</p></section>
+<section class="panel"><h2>2024년 범죄 유형별 발생 건수</h2><div id="crime" class="bars"></div></section></div>
+<section class="panel"><h2>2024년 발생 장소 유형 상위 항목</h2><div id="place" class="bars"></div><p class="source">“기타” 범주는 장소가 구체적으로 분류되지 않은 건을 포함할 수 있습니다. 통행로(보도/골목길)는 장소 유형 중 하나이지, 좌표가 있는 개별 사건 위치가 아닙니다.</p></section>
+<div class="note"><b>해석 범위:</b> 이 페이지는 안전 문제를 설명하는 맥락 자료입니다. 아래 안전시설 지도와 범죄 통계를 겹쳐 특정 시설 주변의 위험도·예방 효과를 판단하지 않습니다. 시설 지도는 시설 위치 분포만 별도로 보여줍니다.</div>
+<div class="source">출처: 경찰청, 「서울시 5대범죄 발생 장소별 현황」 (프로젝트 제공 파일).<br>공간 단위: 서울시 전체 집계 · 시간 단위: 연도 · 분류 단위: 범죄 종류 및 발생 장소 유형.</div></main>
 <script>
-(function(){
-  const map=L.map('map',{preferCanvas:true,zoomControl:true}).setView([37.47,126.94],13);
-  const renderer=L.canvas({padding:.35});
-  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,opacity:.9,attribution:'© OpenStreetMap contributors'}).addTo(map);
-  const palette={cctv:'#c64d48',security_light:'#dfa82a',emergency_bell:'#168f91',safe_house:'#d24f7f',police:'#5369b2'};
-  const label={cctv:'CCTV',security_light:'보안등',emergency_bell:'안전비상벨',safe_house:'안심지킴이집',police:'지구대·파출소'};
-  const state={flow:'combined',gap:'both',threshold:25,visible:{routes:true,gaps:true,busStops:true,subwayStops:true,cctv:false,security_light:false,emergency_bell:false,safe_house:false,police:false}};
-  let routes=[],facilities=[],stops=[],routeLayer=null,gapLayer=null,boundaryLayer=null;const layers={};
-  const $=id=>document.getElementById(id);
-  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-  function flowVal(p){return state.flow==='bus'?Number(p.bus_flow||0):state.flow==='subway'?Number(p.subway_flow||0):Number(p.flow||0)}
-  function flowPct(p){return state.flow==='bus'?Number(p.bus_flow_pct||0):state.flow==='subway'?Number(p.subway_flow_pct||0):Number(p.flow_pct||0)}
-  function activeRoutes(){return routes.filter(f=>flowVal(f.properties||{})>0)}
-  function gapValue(p){const suffix=state.threshold+'m';if(state.gap==='cctv')return Boolean(p['cctv_gap_'+suffix]);if(state.gap==='light')return Boolean(p['light_gap_'+suffix]);return Boolean(p['environment_gap_'+suffix])}
-  function gapName(){return state.gap==='cctv'?'CCTV 근접 공백':state.gap==='light'?'보안등 근접 공백':'CCTV·보안등 둘 다 근접 공백'}
-  function flowName(){return state.flow==='bus'?'버스 200m':state.flow==='subway'?'지하철 800m':'버스+지하철'}
-  function routeStyle(f){const p=f.properties||{},q=Math.max(0,Math.min(100,flowPct(p))),color=state.flow==='bus'?'#d18a00':state.flow==='subway'?'#2878c7':'#168f83';return {renderer,color,weight:1.1+2.2*q/100,opacity:.35+.55*q/100,lineCap:'round',lineJoin:'round'}}
-  function popup(p){const c=p.cctv_near_m==null?'50m 밖':Number(p.cctv_near_m).toFixed(1)+'m',l=p.security_light_near_m==null?'50m 밖':Number(p.security_light_near_m).toFixed(1)+'m';return '<b>보행 링크 '+esc(p.edge_id)+'</b><br>버스 추정흐름: '+Number(p.bus_flow||0).toFixed(2)+' · 지하철 추정흐름: '+Number(p.subway_flow||0).toFixed(2)+'<br>최근접 CCTV: '+c+' · 보안등: '+l+'<br>링크 길이: '+Number(p.length_m||0).toFixed(1)+'m<br>시설 거리는 링크와 시설 점 사이 직선거리입니다.'}
-  function summary(selected,gaps){$('statLinks').textContent=selected.length.toLocaleString();$('statGaps').textContent=gaps.length.toLocaleString();$('statPct').textContent=selected.length?(100*gaps.length/selected.length).toFixed(1)+'%':'—';$('statFlowLabel').textContent=flowName()+' 흐름 링크';$('statGapLabel').textContent=gapName()+' · '+state.threshold+'m';$('countRoutes').textContent=selected.length.toLocaleString();$('countGaps').textContent=gaps.length.toLocaleString()}
-  function redraw(){const selected=activeRoutes(),gaps=selected.filter(f=>gapValue(f.properties||{}));if(routeLayer)map.removeLayer(routeLayer);if(gapLayer)map.removeLayer(gapLayer);routeLayer=L.geoJSON({type:'FeatureCollection',features:selected},{renderer,style:routeStyle,onEachFeature:(f,l)=>l.bindPopup(popup(f.properties||{}))});gapLayer=L.geoJSON({type:'FeatureCollection',features:gaps},{renderer,style:f=>({color:'#e64a68',weight:3.2+1.4*Math.max(0,Math.min(100,flowPct(f.properties||{})))/100,opacity:.97,lineCap:'round',lineJoin:'round'}),onEachFeature:(f,l)=>l.bindPopup(popup(f.properties||{}))});if(state.visible.routes)routeLayer.addTo(map);if(state.visible.gaps)gapLayer.addTo(map);summary(selected,gaps);const color=state.flow==='bus'?'#d18a00':state.flow==='subway'?'#2878c7':'#168f83';$('routeSwatch').style.borderColor=color;$('legendFlow').style.borderColor=color;$('mapHint').textContent=color===''?'' : (state.flow==='bus'?'주황=버스 200m 흐름':state.flow==='subway'?'파랑=지하철 800m 흐름':'청록=버스+지하철 흐름')+' · 빨강=선택한 시설 근접 공백'}
-  function pointLayer(features,key){return L.geoJSON({type:'FeatureCollection',features},{renderer,pointToLayer:(f,ll)=>L.circleMarker(ll,{renderer,radius:key==='police'?5.2:key==='safe_house'?4.5:key==='emergency_bell'?3.5:key==='security_light'?2.3:3,color:'#fff',weight:1,fillColor:palette[key],fillOpacity:.88}),onEachFeature:(f,l)=>{const p=f.properties||{};l.bindPopup('<b>'+label[key]+'</b><br>'+esc(p.name||p.location||p.address||p.roadAddress||'시설 위치')+(p.address?'<br>'+esc(p.address):'')+'<br>좌표 집계 '+esc(p.aggregate_count||1)+'건')}})}
-  function stopLayer(mode){const features=stops.filter(f=>String((f.properties||{}).mode).toLowerCase()===mode);return L.geoJSON({type:'FeatureCollection',features},{renderer,pointToLayer:(f,ll)=>L.circleMarker(ll,{renderer,radius:mode==='subway'?5.2:4.2,color:'#fff',weight:1.2,fillColor:mode==='subway'?'#2878c7':'#d18a00',fillOpacity:.95}),onEachFeature:(f,l)=>{const p=f.properties||{};l.bindPopup('<b>'+ (mode==='subway'?'UNA 지하철 출발역':'UNA 버스 출발 정류장')+'</b><br>'+esc(p.name||'이름 없음')+'<br>심야 하차 추정: '+Number(p.alight_night||0).toFixed(1)+'명/일<br>보행망 스냅: '+Number(p.snap_m||0).toFixed(1)+'m')}})}
-  function applyLayers(){for(const key of Object.keys(state.visible)){const layer=layers[key];if(!layer)continue;if(state.visible[key])layer.addTo(map);else map.removeLayer(layer)}}
-  document.querySelectorAll('[data-flow]').forEach(b=>b.addEventListener('click',()=>{state.flow=b.dataset.flow;document.querySelectorAll('[data-flow]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));redraw()}));
-  document.querySelectorAll('[data-gap]').forEach(b=>b.addEventListener('click',()=>{state.gap=b.dataset.gap;document.querySelectorAll('[data-gap]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));redraw()}));
-  document.querySelectorAll('[data-threshold]').forEach(b=>b.addEventListener('click',()=>{state.threshold=Number(b.dataset.threshold);document.querySelectorAll('[data-threshold]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));redraw()}));
-  document.querySelectorAll('[data-layer]').forEach(c=>c.addEventListener('change',()=>{state.visible[c.dataset.layer]=c.checked;if(layers[c.dataset.layer]){if(c.checked)layers[c.dataset.layer].addTo(map);else map.removeLayer(layers[c.dataset.layer])}}));
-  async function fetchGeo(path){const r=await fetch(path);if(!r.ok)throw Error('자료를 불러오지 못했습니다: '+path);let bytes=await r.arrayBuffer();if(path.endsWith('.b64')){const raw=atob(new TextDecoder().decode(bytes).trim()),u=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)u[i]=raw.charCodeAt(i);bytes=u.buffer}return await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).json()}
-  async function load(){const [routeFC,facilityFC,stopFC,boundaryFC]=await Promise.all([fetchGeo('./walk_links_gwanak_200m_800m.geojson.gz.b64'),fetchGeo('./safety_facilities_gwanak.geojson.gz'),fetchGeo('./transit_stops_gwanak.geojson.gz'),fetchGeo('./gwanak_boundary.geojson.gz')]);routes=routeFC.features||[];facilities=facilityFC.features||[];stops=stopFC.features||[];boundaryLayer=L.geoJSON(boundaryFC,{style:{color:'#314b5a',weight:2,dashArray:'6 5',fill:false,opacity:.8}}).addTo(map);const bounds=boundaryLayer.getBounds();if(bounds.isValid())map.fitBounds(bounds,{padding:[25,25],maxZoom:14});const keys=['cctv','security_light','emergency_bell','safe_house','police'];for(const k of keys){const fs=facilities.filter(f=>f.properties.category===k);layers[k]=pointLayer(fs,k);const target=k==='security_light'?'countLight':k==='emergency_bell'?'countBell':k==='safe_house'?'countHouse':k==='police'?'countPolice':'countCctv';$(target).textContent=fs.length.toLocaleString()}layers.busStops=stopLayer('bus');layers.subwayStops=stopLayer('subway');redraw();applyLayers();setTimeout(()=>map.invalidateSize(),80)}
-  load().catch(e=>{$('loadError').style.display='block';$('loadError').textContent=e.message+' · Live Server 또는 Cloudflare Pages에서 열어 주세요.';console.error(e)})
-})();
-</script>
-</body>
-</html>
+const trend=[['2013',132966],['2014',130674],['2015',126401],['2016',115117],['2017',107835],['2018',101948],['2019',103668],['2020',92679],['2021',80445],['2022',90399],['2023',86213],['2024',80819]];
+const crimes=[['폭력',39554],['절도',35506],['강간·강제추행',5523],['살인',149],['강도',87]];
+const places=[['기타',13791],['통행로(보도/골목길)',11720],['아파트',6557],['다세대/연립',5636],['기타상점',4265],['일반도로',3847],['주점',2629],['음식점',2600],['무인상점',2507],['단독주택',2489]];
+function show(id,items){const max=Math.max(...items.map(d=>d[1]));document.getElementById(id).innerHTML=items.map(d=>'<div class="row"><span>'+d[0]+'</span><div class="track"><div class="bar" style="width:'+Math.max(1,d[1]/max*100)+'%"></div></div><span class="value">'+d[1].toLocaleString()+'</span></div>').join('')}
+show('trend',trend);show('crime',crimes);show('place',places);
+</script></body></html>

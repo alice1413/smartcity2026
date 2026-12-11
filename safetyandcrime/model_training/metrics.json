@@ -1,0 +1,245 @@
+{
+  "title": "관악구 심야버스 정류장 고수요 분류 1단계",
+  "target": {
+    "field": "daily_late_night_alighting",
+    "definition": "2026년 10월 23시·00시·01시 하차 월누계 합계 / 31일",
+    "high_demand_rule": "유효 정류장별 일평균 하차량의 75th percentile 이상",
+    "threshold_people_per_day": 11.774193548387096,
+    "valid_rows": 315,
+    "high_demand_rows": 79,
+    "high_demand_share": 0.2507936507936508
+  },
+  "predictors": [
+    {
+      "name": "생활인구_400m_log1p",
+      "source": "2026년 11월 생활인구 250m, 격자 중심이 정류장 400m 안에 포함되는 유효 격자의 23/00/01 평균 합계"
+    },
+    {
+      "name": "행정동_인구밀도_log1p",
+      "source": "2026년 9월 관악구 주민등록 인구 / 행정동 면적(km²)"
+    },
+    {
+      "name": "행정동_세대당인구_log1p",
+      "source": "2026년 9월 관악구 주민등록 인구 / 세대수"
+    },
+    {
+      "name": "노선수_log1p",
+      "source": "2026년 10월 정류장별 연결 노선 수"
+    },
+    {
+      "name": "관측심야운행정류장까지거리_m_log1p",
+      "source": "2026년 11월 9~15일 운행 관측된 정류장 468개 중 최근접 거리"
+    }
+  ],
+  "sample": {
+    "observed_stops": 315,
+    "complete_stops": 315,
+    "dong_mapping_exact_ars": 313,
+    "dong_mapping_nearest_under_100m": 2,
+    "unique_1km_blocks": 26,
+    "outer_fold_sizes": [
+      63,
+      63,
+      64,
+      62,
+      63
+    ],
+    "spatial_holdout_stops": 63,
+    "train_stops": 252,
+    "population_cells_used": 355,
+    "stops_without_400m_population_grid": 0
+  },
+  "validation": {
+    "method": "1km projected-coordinate block split: 1 spatial fold held out for test; remaining folds used for 4-fold spatial CV hyperparameter selection. Decision threshold is chosen by max F1 on training spatial-CV out-of-fold predictions; top-25% ranking metrics are also reported.",
+    "selected_model": "logistic",
+    "selected_parameters": {
+      "C": 1
+    },
+    "logistic": {
+      "cv_auc": 0.640460046347953,
+      "cv_summary": {
+        "n": 252,
+        "positives": 61,
+        "auc": 0.640460046347953,
+        "decision_threshold": 0.33612503574780334,
+        "accuracy": 0.7738095238095238,
+        "precision_at_threshold": 0.54,
+        "recall_at_threshold": 0.4426229508196721,
+        "f1_at_threshold": 0.4864864864864865,
+        "precision_top25pct": 0.4444444444444444,
+        "recall_top25pct": 0.45901639344262296,
+        "top25_count": 63
+      },
+      "test": {
+        "n": 63,
+        "positives": 18,
+        "auc": 0.571604938271605,
+        "decision_threshold": 0.33612503574780334,
+        "accuracy": 0.6031746031746031,
+        "precision_at_threshold": 0.3157894736842105,
+        "recall_at_threshold": 0.3333333333333333,
+        "f1_at_threshold": 0.32432432432432434,
+        "precision_top25pct": 0.3125,
+        "recall_top25pct": 0.2777777777777778,
+        "top25_count": 16
+      }
+    },
+    "random_forest": {
+      "cv_auc": 0.6047978714273453,
+      "cv_summary": {
+        "n": 252,
+        "positives": 61,
+        "auc": 0.6047978714273453,
+        "decision_threshold": 0.1623081393341695,
+        "accuracy": 0.4007936507936508,
+        "precision_at_threshold": 0.27722772277227725,
+        "recall_at_threshold": 0.9180327868852459,
+        "f1_at_threshold": 0.42585551330798477,
+        "precision_top25pct": 0.3492063492063492,
+        "recall_top25pct": 0.36065573770491804,
+        "top25_count": 63
+      },
+      "test": {
+        "n": 63,
+        "positives": 18,
+        "auc": 0.4123456790123457,
+        "decision_threshold": 0.1623081393341695,
+        "accuracy": 0.2698412698412698,
+        "precision_at_threshold": 0.22,
+        "recall_at_threshold": 0.6111111111111112,
+        "f1_at_threshold": 0.3235294117647059,
+        "precision_top25pct": 0.3125,
+        "recall_top25pct": 0.2777777777777778,
+        "top25_count": 16
+      }
+    },
+    "feature_importance_or_coefficients": [
+      {
+        "feature": "생활인구_400m_log1p",
+        "standardized_coefficient": 0.9572750817519182
+      },
+      {
+        "feature": "노선수_log1p",
+        "standardized_coefficient": 0.557341202349477
+      },
+      {
+        "feature": "행정동_인구밀도_log1p",
+        "standardized_coefficient": -0.41714770704646764
+      },
+      {
+        "feature": "관측심야운행정류장까지거리_m_log1p",
+        "standardized_coefficient": -0.2881279805152153
+      },
+      {
+        "feature": "행정동_세대당인구_log1p",
+        "standardized_coefficient": 0.2249701318344574
+      }
+    ]
+  },
+  "feature_set_comparison": {
+    "core_three": {
+      "features": [
+        "생활인구_400m_log1p",
+        "노선수_log1p",
+        "관측심야운행정류장까지거리_m_log1p"
+      ],
+      "logistic": {
+        "cv_auc": 0.6199467856836323,
+        "test": {
+          "n": 63,
+          "positives": 18,
+          "auc": 0.6753086419753086,
+          "decision_threshold": 0.25429186456840225,
+          "accuracy": 0.7142857142857143,
+          "precision_at_threshold": 0.5,
+          "recall_at_threshold": 0.16666666666666666,
+          "f1_at_threshold": 0.25,
+          "precision_top25pct": 0.5,
+          "recall_top25pct": 0.4444444444444444,
+          "top25_count": 16
+        }
+      },
+      "random_forest": {
+        "cv_auc": 0.6172431550939833,
+        "test": {
+          "n": 63,
+          "positives": 18,
+          "auc": 0.5259259259259259,
+          "decision_threshold": 0.2025662964747598,
+          "accuracy": 0.5396825396825397,
+          "precision_at_threshold": 0.28,
+          "recall_at_threshold": 0.3888888888888889,
+          "f1_at_threshold": 0.32558139534883723,
+          "precision_top25pct": 0.3125,
+          "recall_top25pct": 0.2777777777777778,
+          "top25_count": 16
+        }
+      }
+    },
+    "with_dong_population": {
+      "features": [
+        "생활인구_400m_log1p",
+        "행정동_인구밀도_log1p",
+        "행정동_세대당인구_log1p",
+        "노선수_log1p",
+        "관측심야운행정류장까지거리_m_log1p"
+      ],
+      "logistic": {
+        "cv_auc": 0.640460046347953,
+        "test": {
+          "n": 63,
+          "positives": 18,
+          "auc": 0.571604938271605,
+          "decision_threshold": 0.33612503574780334,
+          "accuracy": 0.6031746031746031,
+          "precision_at_threshold": 0.3157894736842105,
+          "recall_at_threshold": 0.3333333333333333,
+          "f1_at_threshold": 0.32432432432432434,
+          "precision_top25pct": 0.3125,
+          "recall_top25pct": 0.2777777777777778,
+          "top25_count": 16
+        }
+      },
+      "random_forest": {
+        "cv_auc": 0.6047978714273453,
+        "test": {
+          "n": 63,
+          "positives": 18,
+          "auc": 0.4123456790123457,
+          "decision_threshold": 0.1623081393341695,
+          "accuracy": 0.2698412698412698,
+          "precision_at_threshold": 0.22,
+          "recall_at_threshold": 0.6111111111111112,
+          "f1_at_threshold": 0.3235294117647059,
+          "precision_top25pct": 0.3125,
+          "recall_top25pct": 0.2777777777777778,
+          "top25_count": 16
+        }
+      }
+    }
+  },
+  "caveats": [
+    "실제 관측 하차량 표본은 검증된 정류장 315곳이며 관악구 모든 정류장을 대표하지 않을 수 있습니다.",
+    "하차량은 2026년 10월, 행정동 인구·세대는 2026년 9월, 생활인구는 2026년 11월 12~18일, 운행 관측은 2026년 11월 9~15일이라 관측 시점이 다릅니다.",
+    "생활인구는 실제 보행량이 아닌 체류 인구 지표입니다. 인접 행정동에 중복 연결된 격자는 시간대별 최댓값으로 중복 합산을 피했습니다.",
+    "두 정류장의 ARS_ID가 운행관측 정류장 표와 일치하지 않아 100m 이내 최근접 관측 정류장으로 행정동을 보완했습니다.",
+    "행정동 인구·세대 변수는 21개 동 수준이라 같은 동의 정류장들은 동일한 값을 공유합니다.",
+    "운행 관측 정류장까지의 거리는 관측된 운행 이벤트 기반이며 공인 시간표의 운행 여부를 완전히 나타내지 않습니다.",
+    "상위 25% 기준과 설명변수는 관악구 표본 내부에서 만든 초기 분류기이며 서울 전체로 일반화할 수 없습니다."
+  ],
+  "source_files": [
+    "gwanak_bus_origins_202610.csv",
+    "bus_approved_315_stops_monthly_24m.csv",
+    "gwanak_7day_hourly_mean_202611.csv",
+    "gwanak_night_bus_stops_468_202611.csv",
+    "gwanak_dong_population_202609.csv"
+  ],
+  "target_stability": {
+    "method": "2024-11~2026-10 월별 심야하차 합계를 월 일수로 나눈 뒤 정류장별 평균",
+    "stops_with_monthly_history": 315,
+    "spearman_rank_correlation_vs_october_2026": 0.9873373906119534,
+    "top25_overlap_count": 76,
+    "top25_overlap_share_of_october_top25": 0.9620253164556962
+  }
+}
+

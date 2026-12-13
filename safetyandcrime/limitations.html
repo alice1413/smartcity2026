@@ -26,7 +26,7 @@ a.source{color:#82dac4}
 <h2 class="section-title">안전시설 공백은 나눠서 봅니다</h2>
 <div class="metrics">
 <div class="metric"><div class="num">17개 · 2.75km</div><div class="label">CCTV 구간 간격 공백</div><div class="micro">같은 연속 보행구간에서 이웃 CCTV 간 보행망 거리가 100m 이상인 구간</div></div>
-<div class="metric"><div class="num">50 / 100 / 150m</div><div class="label">직접도움시설 거리 시나리오</div><div class="micro">비상벨·안심지킴이집까지 UNA 보행망 거리. 공식 기준이 아닌 비교 가정</div></div>
+<div class="metric"><div class="num">100 / 200 / 300m</div><div class="label">직접도움시설 거리 시나리오</div><div class="micro">비상벨·안심지킴이집까지 UNA 보행망 거리. 공식 기준이 아닌 비교 가정</div></div>
 <div class="metric"><div class="num">흐름 × 길이</div><div class="label">공백노출량 계산</div><div class="micro">모델 흐름과 공백 구간 길이를 함께 반영한 현장 점검 우선순위 참고값</div></div>
 </div>
 <p class="small"><b>먼저 읽을 점:</b> 이 분석은 단일 안전 점수로 합치지 않습니다. CCTV 구간 공백과 직접도움시설 거리 공백은 서로 다른 정의로 따로 제시합니다. 10m는 시설점을 링크에 붙이는 좌표 연결 허용거리이지 시설 커버 반경이 아닙니다.</p>
@@ -72,14 +72,14 @@ a.source{color:#82dac4}
 <div class="hero"><p><b>한 숫자로 합치지 않습니다.</b> CCTV 간격 공백과 직접도움시설까지의 거리는 의미와 계산 단위가 달라 각각 따로 비교합니다. 두 결과 모두 실제 범죄 위험이나 안전 효과를 뜻하지 않습니다.</p></div>
 <div class="pipeline">
 <div class="step"><div class="n">01 · CCTV 구간 공백</div><b>같은 보행구간 내 CCTV 간 거리</b><p>같은 연속 보행구간에 연결된 이웃 CCTV 사이 UNA 보행망 거리가 100m 이상인 선분을 공백 후보로 표시했습니다. 관악구에서 17개 선분, 총 2.75km입니다. 100m는 비교를 위한 가정이며 공식 설치 기준이나 촬영 사각 판정은 아닙니다.</p></div>
-<div class="step"><div class="n">02 · 직접도움시설 거리</div><b>비상벨·안심지킴이집까지 보행망 최단거리</b><p>각 보행 링크 중점에서 가장 가까운 비상벨 또는 안심지킴이집까지 UNA 최단거리를 계산했습니다. 50m·100m·150m를 각각 가정해 결과를 비교합니다. 이 거리는 신고·응답 시간이나 실제 도움 가능성을 보장하지 않습니다.</p></div>
+<div class="step"><div class="n">02 · 직접도움시설 거리</div><b>비상벨·안심지킴이집까지 보행망 최단거리</b><p>각 보행 링크 중점에서 가장 가까운 비상벨 또는 안심지킴이집까지 UNA 최단거리를 계산했습니다. 100m·200m·300m를 각각 가정해 결과를 비교합니다. 이 거리는 신고·응답 시간이나 실제 도움 가능성을 보장하지 않습니다.</p></div>
 <div class="step"><div class="n">03 · 공백노출량</div><b>흐름이 큰 공백 구간을 먼저 찾기</b><p>링크별 모형 보행 흐름 × 링크 길이 × 공백 여부를 합산합니다. 실제 보행자 계측량이나 인·km가 아니라, 현장 확인 우선순위를 위한 상대적 노출 지표입니다.</p></div>
 </div>
 <h2 class="section-title">직접도움시설 거리 기준 비교</h2>
 <div class="access">
-<div class="node"><b>50m</b>가까운 도움시설을 엄격하게 보는 비교 가정</div><div class="arrow">→</div>
-<div class="node"><b>100m</b>중간 거리 비교 가정</div><div class="arrow">→</div>
-<div class="node"><b>150m</b>더 넓은 거리 비교 가정</div>
+<div class="node"><b>100m</b>가까운 도움시설을 엄격하게 보는 비교 가정</div><div class="arrow">→</div>
+<div class="node"><b>200m</b>중간 거리 비교 가정</div><div class="arrow">→</div>
+<div class="node"><b>300m</b>더 넓은 거리 비교 가정</div>
 </div>
 <p class="small">각 링크 중점에서 비상벨·안심지킴이집까지의 UNA 최단 보행거리를 기준별로 다시 분류하는 방식입니다. 공식 안전 기준은 아닙니다. 이전 결합 점수에서 환산한 거리별 비율은 분리 지표의 원자료 재계산값이 아니므로 표시하지 않습니다.</p>
 <h2 class="section-title">안심귀갓길 경로와 겹쳐 본 결과</h2>

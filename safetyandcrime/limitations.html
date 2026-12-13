@@ -22,17 +22,17 @@ a.source{color:#82dac4}
 <main>
 <div class="eyebrow">05 · 지표와 한계</div><h1>어디를 먼저 살펴볼까요?</h1>
 <p class="lead">심야 귀가 흐름과 시설 공백이 겹치는 구간, 기존 심야버스 접근이 불편한 정류장을 찾아 현장 점검과 정책 검토의 우선순위를 좁힙니다.</p>
-<div class="hero"><p><b>읽는 법</b> · 지도와 모델은 안전·위험을 확정하거나 정책 효과를 보장하지 않습니다.<br>현장 확인을 시작할 곳을 제안하는 1차 점검 도구입니다.</p><div class="scope"><span class="pill">관악구 사례</span><span class="pill">24개월 하차 자료</span><span class="pill">비교용 시나리오</span></div></div>
+<div class="hero"><p><b>읽는 법</b> · 지도와 모델은 안전·위험을 확정하거나 정책 효과를 보장하지 않습니다.<br>현장 확인을 시작할 곳을 제안하는 1차 점검 도구입니다.</p><div class="scope"><span class="pill">관악구 사례</span><span class="pill">24개월 N버스 하차</span><span class="pill">비교용 시나리오</span></div></div>
 <div class="metrics">
-<div class="metric"><div class="num">0.835</div><div class="label">로지스틱 회귀 · 1km 공간 홀드아웃 AUC</div><div class="micro">정확도 83.5%라는 뜻은 아닙니다.</div></div>
-<div class="metric"><div class="num">17 / 24</div><div class="label">상위 25% 추천 중 고수요 정류장</div><div class="micro">정밀도 0.708 · 후보 선별 참고치</div></div>
-<div class="metric"><div class="num">25.10명/일</div><div class="label">학습자료의 고수요 분류선</div><div class="micro">상위 25% · 462곳 중 116곳</div></div>
+<div class="metric"><div class="num">1,483</div><div class="label">서울 N버스 학습 정류장</div><div class="micro">관악 제외 학습 1,430곳 · 관악 테스트 53곳</div></div>
+<div class="metric"><div class="num">423</div><div class="label">관악 미운행 후보에 모델 점수</div><div class="micro">현재 지도 정류장과 377곳 연결 · 46곳 미연결</div></div>
+<div class="metric"><div class="num">14.48명</div><div class="label">LightGBM 관악 홀드아웃 MAE</div><div class="micro">Ridge는 12.29명으로 관악 테스트에서 더 낮은 오차</div></div>
 </div>
-<h2 class="section-title">심야버스 후보는 이렇게 골랐어요</h2>
+<h2 class="section-title">N버스 추가 후보는 이렇게 추렸어요</h2>
 <div class="pipeline">
-<div class="step"><div class="n">01 · 학습</div><b>24개월 하차 패턴</b><p>2024.11–2026.10, 버스 정류장 462곳의 23·00·01시 하차를 사용했습니다.</p></div>
-<div class="step"><div class="n">02 · 점수화</div><b>과거 고수요와 닮은 정도</b><p>후보 주변 인구·생활인구·노선 조건으로 상대 순위를 매깁니다. 예상 승객 수는 아닙니다.</p></div>
-<div class="step"><div class="n">03 · 우선 검토</div><b>수요와 접근공백을 함께 확인</b><p>수요 순위와 기존 N노선까지의 보행거리 순위가 각각 상위 25%면 ‘공동 우선’입니다.</p></div>
+<div class="step"><div class="n">01 · 학습</div><b>N버스 실제 하차 패턴</b><p>2024.11–2026.10, 서울 N버스 정류장의 23~05시 일평균 하차량을 학습했습니다.</p></div>
+<div class="step"><div class="n">02 · 시나리오 추정</div><b>N노선 1개 운행 가정</b><p>후보마다 23~05시 하루 9회 운행을 가정해 하차량을 추정합니다. 실제 신설 후 승객 수는 아닙니다.</p></div>
+<div class="step"><div class="n">03 · 우선 검토</div><b>수요와 보행 접근공백 결합</b><p>새 N버스 수요 백분위와 기존 N노선까지 보행거리 백분위의 평균으로 후보를 순위화합니다.</p></div>
 </div>
 <h2 class="section-title">접근공백의 뜻</h2>
 <div class="access">
@@ -54,22 +54,22 @@ a.source{color:#82dac4}
 <div class="action"><div class="n">2 · 현장에서 확인</div><b>조도·시야·시설 작동</b><span>담당 기관과 설치 여건 점검</span></div>
 <div class="action"><div class="n">3 · 작게 시범운영</div><b>정류장·시설 보강안 비교</b><span>운행·유지관리 비용과 실제 이용 확인</span></div>
 </div>
-<details><summary>모델 자료와 변수 5개 자세히 보기</summary><div class="detail-body">
-<p><b>학습 정답:</b> 정류장별 월간 23·00·01시 하차량을 월 일수로 나눈 뒤 관측 월 평균을 냈습니다. 하루 평균 25.10명 이상인 상위 25%(116곳)를 고수요로 분류했습니다. 461곳은 24개월, 1곳은 15개월 자료입니다.</p>
-<table><thead><tr><th>변수</th><th>정의</th><th>주의점</th></tr></thead><tbody>
-<tr><td>주변 생활인구</td><td>정류장 400m 내 250m 격자의 23·00·01시 평균</td><td>승객 수요가 아닌 체류인구 참고값</td></tr>
-<tr><td>행정동 인구밀도</td><td>정류장이 속한 동의 인구밀도</td><td>주변 블록 밀도와 다를 수 있음</td></tr>
-<tr><td>세대당 인구</td><td>행정동 인구 ÷ 세대 수</td><td>1인 가구 비율이 아님</td></tr>
-<tr><td>연결 노선 수</td><td>2026년 10월 정류장 연결 노선 수</td><td>심야 운행 횟수·배차가 아님</td></tr>
-<tr><td>최근접 운행 관측 정류장 거리</td><td>2026.11.9–15 운행 관측 468곳 중 최단거리</td><td>실제 심야 승객 이용 여부가 아님</td></tr>
+<details><summary>N버스 모델의 학습자료와 변수 13개</summary><div class="detail-body">
+<p><b>학습 정답:</b> 서울 N버스 정류장별 2024년 11월~2026년 10월 23~05시 일평균 하차량입니다. 관악구를 제외한 1,430곳으로 학습하고, 관악구 운행 정류장 53곳을 지역 홀드아웃 테스트로 남겼습니다.</p>
+<table><thead><tr><th>변수 묶음</th><th>모델 입력</th><th>해석</th></tr></thead><tbody>
+<tr><td>주거 환경</td><td>400m 주거 연면적, 아파트 연면적 비중</td><td>정류장 주변 주거 규모와 구성</td></tr>
+<tr><td>생활 업종</td><td>300m 편의점·공공·음식 업종 수</td><td>주변 생활·야간 활동의 대리 변수</td></tr>
+<tr><td>버스 공급·수요</td><td>N버스 23~05시 운행횟수, 일반버스 23~01시 운행횟수·노선 수·22시 하차</td><td>기존 교통 공급과 일반 야간 하차</td></tr>
+<tr><td>입지·인구</td><td>지하철역 거리, 동별 야간 생활인구, 청년 비중</td><td>주변 여건 참고값; 생활인구는 승객 수가 아님</td></tr>
+<tr><td>기존 N노선 수</td><td>운행 중인 N노선 수</td><td>미운행 후보는 1개로 설정</td></tr>
 </tbody></table>
-<p>다섯 입력값은 log1p 변환했습니다. 학습 자료에는 정류장 462곳이 있고, 현재 지도 점수화 화면은 관악구 430곳(후보 377곳·N노선 플래그 53곳), 생활인구 격자 345개 중 329개 연결을 표시합니다.</p>
-<div class="callout">학습 정류장 462곳과 화면 표시 430곳의 차이(32곳)는 자료 처리 단계별 제외 규칙을 추가 확인해야 합니다.</div>
+<p>모델 입력값에는 log1p 변환을 적용했습니다. 미운행 후보 점수는 N노선 1개·하루 9회 운행(서울 N노선 단일 경유 정류장 운행횟수 중앙값)을 가정한 LightGBM 추정치입니다.</p>
+<div class="callout">현재 N버스가 운행되는 정류장의 패턴을 미운행 후보에 적용한 시나리오 점수입니다. 노선을 추가했을 때의 인과효과나 실제 승객 수를 검증한 것은 아닙니다.</div>
 </div></details>
-<details><summary>AUC·정밀도와 모델 비교 보기</summary><div class="detail-body">
-<p><b>AUC 0.835:</b> 무작위 고수요 정류장과 그 외 정류장을 한 곳씩 뽑을 때, 고수요 쪽에 더 높은 점수를 줄 가능성을 나타냅니다. 분류 정확도가 83.5%라는 뜻은 아닙니다.</p>
-<p><b>정밀도 0.708:</b> 상위 25% 추천 24곳 중 17곳이 학습 기준상 고수요였습니다.</p>
-<p>1km 공간 블록 홀드아웃 93곳에서 로지스틱 회귀는 AUC 0.835, 정밀도 0.708(17/24)이었습니다. 비교 랜덤포레스트는 AUC 0.850, 정밀도 0.667(16/24)이었습니다. 로지스틱 회귀는 내부 공간 교차검증 결과를 기준으로 선택했습니다. 후보 점수는 보정 확률이나 예상 승객 수가 아니라 상대 순위입니다.</p>
+<details><summary>모델 검증과 기존 전체 버스 모델 비교</summary><div class="detail-body">
+<p><b>공간 교차검증:</b> 관악구를 제외한 서울 N버스 정류장에서 자치구 그룹 5-fold 교차검증을 했습니다. LightGBM의 역변환 MAE는 6.65명/일, Ridge는 6.89명/일로 LightGBM을 후보 점수에 사용했습니다.</p>
+<p><b>관악구 홀드아웃:</b> Ridge MAE 12.29명/일·RMSE 18.35명/일·R² 0.39, LightGBM MAE 14.48명/일·RMSE 20.36명/일·R² 0.25입니다. 관악 테스트에서는 Ridge가 더 낮은 오차를 보였으므로 LightGBM 점수의 지역 일반화에는 주의가 필요합니다.</p>
+<p><b>기존 전체 버스 모델:</b> 전체 버스 23·00·01시 하차의 상위 25%를 분류한 비교용 모델입니다(AUC 0.835, 상위 추천 정밀도 0.708). 새 N버스 모델은 N버스 23~05시 하차 인원을 회귀로 추정합니다. 예측 대상과 평가지표가 다르므로 AUC와 MAE를 직접 비교해 어느 모델이 정확한지 판정할 수 없습니다.</p>
 </div></details>
 <details><summary>생활인구·거리·자료 출처 보기</summary><div class="detail-body">
 <p>생활인구는 2026.11.12–18의 7일 평균, 23·00·01시 격자 체류 인구입니다. 한 격자가 여러 행정동에 걸치면 동별 합계 대신 시간대별 최댓값을 썼고, ‘*’ 억제값은 결측 처리했습니다.</p>

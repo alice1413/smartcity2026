@@ -1,74 +1,91 @@
 <!doctype html>
-<html lang="ko">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>05 · 지표와 한계</title>
 <style>
 :root{--bg:#080c10;--panel:#11191f;--card:#0c1318;--line:#29363f;--ink:#edf3f6;--muted:#a1b0b8;--teal:#5ee0be;--amber:#ffc45c;--pink:#ff718d;--purple:#bd8aff}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.65 system-ui,"Malgun Gothic",sans-serif}.top{min-height:74px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 22px;background:#0a1014;border-bottom:1px solid var(--line)}.brand{font-weight:800}.sub{font-size:12px;color:var(--muted);margin-top:2px}nav{display:flex;gap:7px;flex-wrap:wrap}nav a{color:#b4c1c8;text-decoration:none;padding:7px 10px;border-radius:18px;font-size:12px;font-weight:700}nav a:hover{color:#fff}nav a.active{background:#183c36;color:#8cebd1}
-main{max-width:1120px;margin:auto;padding:34px 24px 54px}.eyebrow{color:var(--teal);font-size:11px;font-weight:800;letter-spacing:.12em}h1{font-size:30px;line-height:1.25;letter-spacing:-.035em;margin:8px 0}.lead{max-width:850px;color:#b0bec5;line-height:1.8;margin:10px 0 24px}.takeaway{padding:16px 18px;border:1px solid #31554b;border-radius:12px;background:linear-gradient(120deg,#132622,#11191f 68%);color:#d9eee7;margin-bottom:18px}.takeaway b{color:#91efd7}
-.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0 20px}.metric,.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:15px}.metric strong{display:block;font-size:22px;line-height:1.2;color:#fff;font-variant-numeric:tabular-nums}.metric span{display:block;color:var(--muted);font-size:11px;margin-top:5px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.panel h2{font-size:16px;margin:0 0 9px;letter-spacing:-.02em}.panel p{font-size:12px;color:#c0cbd0;margin:7px 0}.panel .muted{color:var(--muted)}.tag{display:inline-block;border:1px solid #34464e;background:#0c1318;color:#c7d3d8;border-radius:20px;padding:3px 8px;font-size:10px;margin:2px 3px 2px 0}.tag.teal{border-color:#30675b;color:#a1f1dc}.tag.amber{border-color:#765128;color:#ffd38b}.tag.pink{border-color:#70404d;color:#ffb0c0}
-details{border:1px solid var(--line);border-radius:11px;background:var(--panel);margin-top:11px}summary{padding:13px 15px;font-weight:750;cursor:pointer;color:#e7eef1}details .body{padding:0 15px 15px;color:#bfccd1;font-size:12px;line-height:1.75}details .body p{margin:8px 0}ul{padding-left:18px;margin:8px 0}li{margin:5px 0}.table-wrap{overflow-x:auto;margin:10px 0}table{width:100%;border-collapse:collapse;font-size:11px;min-width:560px}th,td{text-align:left;padding:8px 9px;border-bottom:1px solid #28363e;vertical-align:top}th{color:#9be8d3;font-weight:750;background:#0c1418}td{color:#c4d0d5}.callout{border-left:3px solid var(--amber);background:#201a11;padding:11px 13px;border-radius:0 8px 8px 0;margin:10px 0;color:#e7d4b4;font-size:11px}.end{margin-top:16px;padding:16px;border:1px solid #37414a;border-radius:12px;background:#0d1419;color:#c3ced3;font-size:12px}.end b{color:#f0f5f6}
-@media(max-width:760px){.top{align-items:flex-start;flex-direction:column}.top nav{gap:3px}.top nav a{padding:6px 7px;font-size:11px}main{padding:25px 15px 38px}h1{font-size:25px}.metrics{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}}
-</style>
-</head>
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 system-ui,"Malgun Gothic",sans-serif}.top{min-height:74px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 22px;background:#0a1014;border-bottom:1px solid var(--line)}.brand{font-weight:800}.sub{font-size:12px;color:var(--muted);margin-top:2px}nav{display:flex;gap:7px;flex-wrap:wrap}nav a{color:#b4c1c8;text-decoration:none;padding:7px 10px;border-radius:18px;font-size:12px;font-weight:700}nav a:hover{color:#fff}nav a.active{background:#183c36;color:#8cebd1}
+main{max-width:1100px;margin:auto;padding:30px 22px 50px}.eyebrow{font-size:11px;color:var(--teal);font-weight:800;letter-spacing:.12em}h1{font-size:29px;line-height:1.25;letter-spacing:-.035em;margin:7px 0}.lead{max-width:850px;color:#b5c2c8;margin:8px 0 18px;line-height:1.7}
+.hero{display:flex;justify-content:space-between;gap:20px;align-items:center;padding:16px 18px;border:1px solid #31554b;border-radius:12px;background:linear-gradient(110deg,#132622,#10171c 75%);margin:18px 0}.hero p{margin:0;color:#d7e9e3;font-size:13px}.hero b{color:#91efd7}.scope{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.pill{padding:5px 9px;border:1px solid #34534c;border-radius:20px;color:#a9c9c0;font-size:10px;white-space:nowrap}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0 18px}.metric{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:14px 15px}.metric .num{font-size:24px;font-weight:800;line-height:1.1;color:#fff;font-variant-numeric:tabular-nums}.metric .label{font-size:11px;color:var(--muted);margin-top:6px}.metric .micro{font-size:10px;color:#c2ced3;margin-top:7px}
+.section-title{display:flex;align-items:center;gap:9px;margin:23px 0 10px;font-size:15px}.section-title:before{content:"";width:4px;height:18px;border-radius:4px;background:var(--teal)}
+.pipeline{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.step{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:13px 14px;min-height:106px}.step .n{font-size:10px;color:var(--teal);font-weight:800;letter-spacing:.08em}.step b{display:block;margin:5px 0;font-size:13px}.step p{margin:0;font-size:11px;color:#aebbc1;line-height:1.55}
+.access{display:grid;grid-template-columns:1fr 34px 1fr 34px 1.2fr;align-items:center;gap:7px;background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:13px 15px}.access .node{background:#0b1217;border:1px solid #314049;border-radius:8px;padding:9px;text-align:center;font-size:11px;color:#d5e0e4}.access .node b{display:block;color:#fff;font-size:12px}.arrow{text-align:center;color:var(--teal);font-size:20px}.small{font-size:10px;color:var(--muted);line-height:1.55;margin:8px 2px 0}
+.limits{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.limit{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px}.limit .icon{font-size:17px}.limit b{display:block;font-size:12px;margin:4px 0}.limit p{font-size:10px;line-height:1.55;color:#aebbc1;margin:0}
+.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.action{border-radius:10px;border:1px solid #315047;background:#101c19;padding:12px}.action .n{font-size:10px;color:var(--teal);font-weight:800}.action b{display:block;font-size:12px;margin:3px 0}.action span{font-size:10px;color:#afc4bc}
+details{background:var(--panel);border:1px solid var(--line);border-radius:10px;margin-top:9px}summary{cursor:pointer;padding:11px 13px;font-size:12px;font-weight:750;color:#dfe7ea}details[open] summary{border-bottom:1px solid var(--line)}.detail-body{padding:11px 14px;color:#bfccd1;font-size:11px;line-height:1.7}.detail-body p{margin:5px 0 9px}table{width:100%;border-collapse:collapse;font-size:10px;margin:8px 0}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid #28363e;vertical-align:top}th{color:#9be8d3;background:#0d1519}td{color:#c1cdd2}.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.callout{padding:9px 11px;border-left:3px solid var(--amber);background:#201a11;border-radius:0 7px 7px 0;color:#e4d5b7;font-size:10px;margin:8px 0}.footer{font-size:10px;color:#87979f;border-top:1px solid var(--line);margin-top:18px;padding-top:12px}
+a.source{color:#82dac4}
+@media(max-width:760px){.top{align-items:flex-start;flex-direction:column}.top nav{gap:2px}.top nav a{padding:6px 7px;font-size:10px}main{padding:23px 14px 38px}h1{font-size:25px}.hero{align-items:flex-start;flex-direction:column}.scope{justify-content:flex-start}.metrics{grid-template-columns:1fr 1fr}.pipeline{grid-template-columns:1fr}.step{min-height:auto}.access{grid-template-columns:1fr}.arrow{transform:rotate(90deg)}.limits{grid-template-columns:1fr 1fr}.actions{grid-template-columns:1fr}.detail-grid{grid-template-columns:1fr}}
+</style></head>
 <body>
-<header class="top"><div><div class="brand">서울 심야보행 안전공백 지도</div><div class="sub">지표의 의미와 해석 범위를 확인합니다.</div></div>
+<header class="top"><div><div class="brand">서울 심야보행 안전공백 지도</div><div class="sub">핵심 결과와 해석 기준</div></div>
 <nav><a href="./index.html">01 범죄 현황</a><a href="./safety_map.html">02 보행·안전시설</a><a href="./scenario1.html">03 안전시설 보강</a><a href="./scenario2.html">04 심야버스 정류장</a><a class="active" href="./limitations.html">05 지표와 한계</a></nav></header>
 <main>
-<div class="eyebrow">05 · 지표와 한계</div>
-<h1>무엇을 보여주고, 무엇을 더 확인해야 할까요?</h1>
-<p class="lead">이 서비스는 심야 귀가 흐름과 안전시설 위치를 겹쳐 우선 점검 구간을 찾고, 시설 보강과 기존 정류장 심야 운행을 가정해 비교합니다. 지도와 모델 점수는 현장 확인과 정책 검토를 돕는 1차 선별 결과입니다.</p>
-<div class="takeaway"><b>핵심 해석</b> · 이 지도는 특정 길이 안전하거나 위험하다고 판정하지 않습니다. 수요 신호와 시설 접근 공백이 함께 나타나는 곳을 찾아 현장 점검의 우선순위를 검토하는 도구입니다.</div>
+<div class="eyebrow">05 · 지표와 한계</div><h1>어디를 먼저 살펴볼까요?</h1>
+<p class="lead">심야 귀가 흐름과 시설 공백이 겹치는 구간, 기존 심야버스 접근이 불편한 정류장을 찾아 현장 점검과 정책 검토의 우선순위를 좁힙니다.</p>
+<div class="hero"><p><b>읽는 법</b> · 지도와 모델은 안전·위험을 확정하거나 정책 효과를 보장하지 않습니다.<br>현장 확인을 시작할 곳을 제안하는 1차 점검 도구입니다.</p><div class="scope"><span class="pill">관악구 사례</span><span class="pill">24개월 하차 자료</span><span class="pill">비교용 시나리오</span></div></div>
 <div class="metrics">
-<div class="metric"><strong>24개월</strong><span>버스 23·00·01시 하차 자료<br>2024.11–2026.10</span></div>
-<div class="metric"><strong>25.10명/일</strong><span>학습자료에서 고수요로 분류한<br>정류장 평균 하차량 기준</span></div>
-<div class="metric"><strong>0.835</strong><span>로지스틱 회귀의 1km 공간 홀드아웃 AUC</span></div>
-<div class="metric"><strong>17 / 24</strong><span>상위 25% 추천의 고수요 적중<br>정밀도 0.708</span></div>
+<div class="metric"><div class="num">0.835</div><div class="label">로지스틱 회귀 · 1km 공간 홀드아웃 AUC</div><div class="micro">정확도 83.5%라는 뜻은 아닙니다.</div></div>
+<div class="metric"><div class="num">17 / 24</div><div class="label">상위 25% 추천 중 고수요 정류장</div><div class="micro">정밀도 0.708 · 후보 선별 참고치</div></div>
+<div class="metric"><div class="num">25.10명/일</div><div class="label">학습자료의 고수요 분류선</div><div class="micro">상위 25% · 462곳 중 116곳</div></div>
 </div>
-<div class="grid">
-<section class="panel"><h2>1. 수요 신호는 승객 수 예측이 아닙니다</h2><p>모델은 24개월치 관악구 버스정류장 23·00·01시 하차 자료로 과거 고수요 정류장의 특성을 학습했습니다. 후보 정류장마다 고수요와 비슷한 조건이 얼마나 나타나는지 상대 점수를 매깁니다.</p><p><span class="tag teal">고수요 상대 점수</span><span class="tag amber">과거 패턴 기반</span></p><p class="muted">심야버스 전용 승객 수, 새 노선 개통 뒤 탑승 인원, 보정된 확률을 예측하는 값은 아닙니다.</p></section>
-<section class="panel"><h2>2. 접근공백은 기존 N노선까지의 거리입니다</h2><p>후보 정류장에서 현재 N노선 경유 플래그가 있는 정류장까지의 UNA 보행망 최단거리를 계산했습니다. 후보와 기준 정류장을 보행망에 스냅하고, 관악구 안 53개 N노선 플래그 지점을 기준으로 삼았습니다.</p><p><span class="tag">공동 우선</span> 수요 순위와 접근거리 순위가 각각 후보 상위 25%인 경우입니다.</p><p class="muted">이는 기존 심야버스 접근성의 대리 지표입니다. 노선 경로·배차나 실제 운행 가능성을 나타내지는 않습니다.</p></section>
+<h2 class="section-title">심야버스 후보는 이렇게 골랐어요</h2>
+<div class="pipeline">
+<div class="step"><div class="n">01 · 학습</div><b>24개월 하차 패턴</b><p>2024.11–2026.10, 버스 정류장 462곳의 23·00·01시 하차를 사용했습니다.</p></div>
+<div class="step"><div class="n">02 · 점수화</div><b>과거 고수요와 닮은 정도</b><p>후보 주변 인구·생활인구·노선 조건으로 상대 순위를 매깁니다. 예상 승객 수는 아닙니다.</p></div>
+<div class="step"><div class="n">03 · 우선 검토</div><b>수요와 접근공백을 함께 확인</b><p>수요 순위와 기존 N노선까지의 보행거리 순위가 각각 상위 25%면 ‘공동 우선’입니다.</p></div>
 </div>
-<details open><summary>모델은 무엇을 학습했고 어떻게 확인했나요?</summary><div class="body">
-<p><b>학습 정답.</b> 관악구 정류장 462곳의 2024년 11월부터 2026년 10월까지 23·00·01시 월별 하차량을 월 일수로 나눠 일평균을 구하고, 정류장별 관측 월 평균을 계산했습니다. 하루 평균 25.10명 이상인 상위 25%(116곳)를 고수요로 분류했습니다. 461곳은 24개월 자료, 1곳은 관측된 15개월 자료를 사용했습니다.</p>
-<p><b>입력 변수 5개.</b> 입력값은 log1p 변환했습니다.</p>
-<div class="table-wrap"><table><thead><tr><th>변수</th><th>뜻</th><th>해석할 점</th></tr></thead><tbody>
-<tr><td>주변 생활인구</td><td>정류장 주변 400m 안 250m 생활인구 격자의 23·00·01시 평균</td><td>실제 버스 승객 수요가 아닌 체류인구 참고 지표</td></tr>
-<tr><td>행정동 인구밀도</td><td>정류장이 속한 행정동의 인구밀도</td><td>행정동 단위 통계라 정류장 바로 주변의 밀도와 다를 수 있음</td></tr>
-<tr><td>세대당 인구</td><td>행정동 인구를 세대 수로 나눈 값</td><td>1인 가구 비율이나 가구 유형을 뜻하지 않음</td></tr>
-<tr><td>연결 노선 수</td><td>2026년 10월 정류장 연결 노선 수</td><td>실제 심야 운행 횟수·배차와는 다름</td></tr>
-<tr><td>최근접 운행 관측 정류장 거리</td><td>2026년 11월 9–15일 운행이 관측된 정류장 468곳 중 가장 가까운 곳까지의 거리</td><td>운행 관측 기준이며 개별 심야 승객의 이용을 뜻하지 않음</td></tr>
-</tbody></table></div>
-<p><b>공간 검증.</b> 1km 공간 블록 홀드아웃 93곳에서 로지스틱 회귀는 AUC 0.835, 상위 25% 추천 정밀도 0.708(24곳 중 17곳)이었습니다. 비교 랜덤포레스트는 AUC 0.850, 정밀도 0.667(24곳 중 16곳)이었습니다. 로지스틱 회귀는 내부 공간 교차검증 결과를 기준으로 선택했습니다.</p>
-<div class="callout"><b>AUC 0.835</b>는 무작위로 뽑은 고수요·그 외 정류장 한 쌍에서 고수요 정류장에 더 높은 점수를 줄 가능성이 83.5%라는 뜻에 가깝습니다. 정확도가 83.5%라는 뜻은 아닙니다. <b>정밀도 0.708</b>은 상위 추천 24곳 중 17곳이 학습 정답상 고수요였다는 뜻입니다.</div>
+<h2 class="section-title">접근공백의 뜻</h2>
+<div class="access">
+<div class="node"><b>후보 정류장</b>현재 심야운행 없는 기존 정류장</div><div class="arrow">→</div>
+<div class="node"><b>보행망 거리</b>UNA 최단거리로 계산</div><div class="arrow">→</div>
+<div class="node"><b>53개 N노선 경유 지점</b>현재 접근성을 비교하는 기준</div>
+</div>
+<p class="small">후보와 기준 정류장을 보행망에 스냅해 계산했습니다. 실제 노선·배차·운행 가능성 또는 운행 후 승객 수를 예측하지 않습니다.</p>
+<h2 class="section-title">결과를 해석할 때 기억할 점</h2>
+<div class="limits">
+<div class="limit"><div class="icon">〰</div><b>보행량은 추정치</b><p>실제 보행자 계측이 아닙니다. 한 사람의 흐름이 여러 링크에 나타날 수 있습니다.</p></div>
+<div class="limit"><div class="icon">◉</div><b>시설 범위는 가정</b><p>50·100·150m는 비교 반경입니다. CCTV 시야와 보안등 조도는 알 수 없습니다.</p></div>
+<div class="limit"><div class="icon">▦</div><b>생활인구는 참고값</b><p>실제 승객 수요가 아닙니다. 2026.11.12–18, 7일 평균 야간 체류인구입니다.</p></div>
+<div class="limit"><div class="icon">⌖</div><b>관악구 사례</b><p>자료 시점·공간 단위가 다르고, 다른 지역에 그대로 일반화할 수 없습니다.</p></div>
+</div>
+<h2 class="section-title">이 결과를 다음 행동으로</h2>
+<div class="actions">
+<div class="action"><div class="n">1 · 지도에서 찾기</div><b>흐름과 공백이 겹치는 곳</b><span>현장 점검 후보로 표시</span></div>
+<div class="action"><div class="n">2 · 현장에서 확인</div><b>조도·시야·시설 작동</b><span>담당 기관과 설치 여건 점검</span></div>
+<div class="action"><div class="n">3 · 작게 시범운영</div><b>정류장·시설 보강안 비교</b><span>운행·유지관리 비용과 실제 이용 확인</span></div>
+</div>
+<details><summary>모델 자료와 변수 5개 자세히 보기</summary><div class="detail-body">
+<p><b>학습 정답:</b> 정류장별 월간 23·00·01시 하차량을 월 일수로 나눈 뒤 관측 월 평균을 냈습니다. 하루 평균 25.10명 이상인 상위 25%(116곳)를 고수요로 분류했습니다. 461곳은 24개월, 1곳은 15개월 자료입니다.</p>
+<table><thead><tr><th>변수</th><th>정의</th><th>주의점</th></tr></thead><tbody>
+<tr><td>주변 생활인구</td><td>정류장 400m 내 250m 격자의 23·00·01시 평균</td><td>승객 수요가 아닌 체류인구 참고값</td></tr>
+<tr><td>행정동 인구밀도</td><td>정류장이 속한 동의 인구밀도</td><td>주변 블록 밀도와 다를 수 있음</td></tr>
+<tr><td>세대당 인구</td><td>행정동 인구 ÷ 세대 수</td><td>1인 가구 비율이 아님</td></tr>
+<tr><td>연결 노선 수</td><td>2026년 10월 정류장 연결 노선 수</td><td>심야 운행 횟수·배차가 아님</td></tr>
+<tr><td>최근접 운행 관측 정류장 거리</td><td>2026.11.9–15 운행 관측 468곳 중 최단거리</td><td>실제 심야 승객 이용 여부가 아님</td></tr>
+</tbody></table>
+<p>다섯 입력값은 log1p 변환했습니다. 학습 자료에는 정류장 462곳이 있고, 현재 지도 점수화 화면은 관악구 430곳(후보 377곳·N노선 플래그 53곳), 생활인구 격자 345개 중 329개 연결을 표시합니다.</p>
+<div class="callout">학습 정류장 462곳과 화면 표시 430곳의 차이(32곳)는 자료 처리 단계별 제외 규칙을 추가 확인해야 합니다.</div>
 </div></details>
-<details><summary>생활인구와 거리 기준은 어떻게 해석하나요?</summary><div class="body">
-<p>생활인구는 2026년 11월 12–18일의 7일 평균 중 23·00·01시 격자 체류 인구입니다. 실제 버스 승객 수요가 아닙니다. 한 격자가 여러 행정동과 연결된 경우 동별 값을 합산하지 않고 시간대별 최댓값을 사용했습니다. ‘*’ 억제값은 결측으로 처리했습니다.</p>
-<p>선택 반경 200m·400m·600m는 생활인구 격자 집계와 기존 N노선 접근권 여부를 살펴보기 위한 직선거리 가정입니다. 시나리오2 안내 자료 기준으로 반경 변경은 후보 순위에 영향을 주지 않습니다.</p>
-<p><b>현재 지도 집계:</b> 관악구 버스정류장 430곳 중 후보 377곳과 심야버스 경유 플래그 53곳을 표시합니다. 생활인구 격자는 345개 중 329개가 연결된 상태입니다.</p>
-<div class="callout">모델 학습용 정류장 462곳과 화면 점수화 자료의 정류장 430곳은 서로 다른 단계의 자료입니다. 32곳 차이가 생긴 필터·제외 사유는 결과를 공유할 때 별도로 확인해야 합니다.</div>
-<p class="muted">출처: 서울특별시·KT 서울 생활인구 250m 자료 및 팀 정제본(2026년 11월); 서울시 버스 심야 하차(2024년 11월–2026년 10월); 팀 UNA 보행망·정류장 자료. <a href="https://data.seoul.go.kr/dataList/OA-22784/S/1/datasetView.do" target="_blank" rel="noopener" style="color:#83d9c4">서울시 생활인구 데이터 안내 ↗</a></p>
+<details><summary>AUC·정밀도와 모델 비교 보기</summary><div class="detail-body">
+<p><b>AUC 0.835:</b> 무작위 고수요 정류장과 그 외 정류장을 한 곳씩 뽑을 때, 고수요 쪽에 더 높은 점수를 줄 가능성을 나타냅니다. 분류 정확도가 83.5%라는 뜻은 아닙니다.</p>
+<p><b>정밀도 0.708:</b> 상위 25% 추천 24곳 중 17곳이 학습 기준상 고수요였습니다.</p>
+<p>1km 공간 블록 홀드아웃 93곳에서 로지스틱 회귀는 AUC 0.835, 정밀도 0.708(17/24)이었습니다. 비교 랜덤포레스트는 AUC 0.850, 정밀도 0.667(16/24)이었습니다. 로지스틱 회귀는 내부 공간 교차검증 결과를 기준으로 선택했습니다. 후보 점수는 보정 확률이나 예상 승객 수가 아니라 상대 순위입니다.</p>
 </div></details>
-<details><summary>지도와 시나리오 결과의 한계</summary><div class="body">
+<details><summary>생활인구·거리·자료 출처 보기</summary><div class="detail-body">
+<p>생활인구는 2026.11.12–18의 7일 평균, 23·00·01시 격자 체류 인구입니다. 한 격자가 여러 행정동에 걸치면 동별 합계 대신 시간대별 최댓값을 썼고, ‘*’ 억제값은 결측 처리했습니다.</p>
+<p>200·400·600m는 생활인구 집계와 기존 N노선 접근권 확인에 쓰는 직선거리 가정입니다. 제공된 분석 결과상 반경 변경은 후보 순위에 영향을 주지 않습니다.</p>
+<p>자료: 서울시·KT 서울 생활인구 250m 및 팀 정제본(2026.11), 서울시 버스 심야 하차(2024.11–2026.10), 팀 UNA 보행망·정류장 자료. <a class="source" href="https://data.seoul.go.kr/dataList/OA-22784/S/1/datasetView.do" target="_blank" rel="noopener">서울시 생활인구 데이터 안내 ↗</a></p>
+</div></details>
+<details><summary>지도와 시나리오의 상세 한계</summary><div class="detail-body">
 <ul>
-<li><b>추정 보행 흐름:</b> 심야 하차와 주거지 분포를 보행망에 배분한 모델 결과입니다. 실제 보행자 관측치가 아니며, 같은 사람의 흐름이 여러 링크에 나타날 수 있습니다.</li>
-<li><b>CCTV·보안등 공백:</b> 시설 점과 보행링크 사이의 직선거리로 만든 공간 대리지표입니다. 화면의 50m·100m·150m는 민감도 비교 가정입니다. CCTV 시야각·방향·차폐, 보안등 조도·장애물 정보가 없어 실제 촬영·조명 커버를 뜻하지 않습니다.</li>
-<li><b>직접 도움시설:</b> 비상벨·안심지킴이집까지의 보행망 거리는 시설의 운영 여부나 실제 대응 시간·효과를 보장하지 않습니다.</li>
-<li><b>안전시설 보강 시나리오:</b> 입력한 시설 단가와 가상 커버 반경을 바꾸면 예상 보강 길이와 예산 결과도 달라집니다. 공사비, 전기·통신 연결, 부지 협의, 유지관리 비용은 현장별로 확인해야 합니다.</li>
-<li><b>심야버스 시나리오:</b> 기존 정류장의 우선순위를 제시합니다. 신규 운행의 수요, 노선 경로, 배차, 기사·차량 확보와 운행 비용을 예측하거나 보장하지 않습니다.</li>
-<li><b>범죄 통계의 공간 단위:</b> 범죄 발생 자료는 자치구 등 집계 단위에 제한이 있어 개별 골목의 범죄 위험으로 해석할 수 없습니다. 시설·보행 링크와 같은 세밀한 축척의 직접 비교 자료가 아닙니다.</li>
-<li><b>시점과 범위:</b> 자료마다 기준 시점이 다르고 일부 시설의 좌표·운영 정보에 누락이나 오차가 있을 수 있습니다. 현재 결과는 관악구 사례이므로 다른 지역에 그대로 일반화할 수 없습니다.</li>
+<li>CCTV·보안등은 시설점과 보행 링크의 최소 직선거리로 비교합니다. 카메라 방향·시야각·차폐, 등기구 조도·장애물은 반영하지 않습니다.</li>
+<li>안전비상벨·안심지킴이집까지의 보행망 거리는 운영 여부, 대응 시간이나 실제 효과를 보장하지 않습니다.</li>
+<li>안전시설 보강 시나리오는 입력한 단가와 가상 커버 범위에 따라 결과가 달라집니다. 공사·통신·전력·유지관리비와 설치 가능 여부는 현장 확인이 필요합니다.</li>
+<li>심야버스 후보 순위는 실제 운행 후 수요를 예측하지 않습니다. 노선·배차, 차량·기사, 운행비와 기존 노선 영향을 별도로 검토해야 합니다.</li>
+<li>범죄 자료는 자치구 등 집계 단위에 한계가 있어 골목별 위험으로 해석할 수 없습니다.</li>
+<li>자료의 기준 시점과 해상도가 서로 다르고 시설 좌표·운영 정보에 누락이나 오차가 있을 수 있습니다.</li>
 </ul>
+<p>개선에 필요한 자료: 야간 보행량 현장 조사, 시설 작동 기록, CCTV 시야·보안등 조도, 정류장별 심야 승하차, 시범 운행 이후 이용 자료.</p>
 </div></details>
-<section class="panel" style="margin-top:12px"><h2>실무 시사점 · 지도를 의사결정의 시작점으로</h2>
-<div class="table-wrap"><table><thead><tr><th>분석에서 보이는 신호</th><th>검토할 다음 행동</th></tr></thead><tbody>
-<tr><td>야간 흐름이 크고 CCTV·보안등 근접 공백이 함께 나타나는 링크</td><td>현장에 나가 시야 가림, 조도, 통행 환경과 기존 시설 작동 상태를 확인하고 점검 우선순위를 정합니다.</td></tr>
-<tr><td>수요 점수와 N노선 접근공백이 모두 높은 기존 정류장</td><td>정류장별 실제 승하차·운행비·기존 노선 중복을 확인한 뒤, 제한된 시간대의 시범 운행 후보로 검토합니다.</td></tr>
-<tr><td>예산을 바꿨을 때 보강 길이·후보 순위가 달라지는 구간</td><td>단가와 거리 가정을 여러 값으로 비교하고, 민감한 후보는 현장 조사와 담당 부서 협의 대상으로 올립니다.</td></tr>
-</tbody></table></div>
-<p class="muted">다음 분석을 개선하려면 야간 보행량 현장조사, 시설 작동·운영 기록, CCTV 시야와 보안등 조도, 정류장별 심야 승하차 및 시범 운행 결과를 함께 축적하는 것이 도움이 됩니다.</p></section>
-<div class="end"><b>읽는 기준</b> · 모델 점수와 지도는 효과를 확정하는 결론이 아니라, 현장 확인과 정책 검토에 필요한 대상을 좁히는 근거입니다. 실제 설치·운행 결정 전에는 최신 자료와 현장 여건을 확인해야 합니다.</div>
-</main>
-</body></html>
+<div class="footer">이 서비스는 현장 점검과 의사결정의 시작점입니다. 실제 시설 설치와 운행 전에는 최신 자료, 담당 기관 확인, 현장 여건 검토가 필요합니다.</div>
+</main></body></html>

@@ -32,15 +32,16 @@ a.source{color:#82dac4}
 <div class="pipeline">
 <div class="step"><div class="n">01 · 학습</div><b>N버스 실제 하차 패턴</b><p>2024.11–2026.10, 서울 N버스 정류장의 23~05시 일평균 하차량을 학습했습니다.</p></div>
 <div class="step"><div class="n">02 · 시나리오 추정</div><b>N노선 1개 운행 가정</b><p>후보마다 23~05시 하루 9회 운행을 가정해 하차량을 추정합니다. 실제 신설 후 승객 수는 아닙니다.</p></div>
-<div class="step"><div class="n">03 · 우선 검토</div><b>수요와 보행 접근공백 결합</b><p>새 N버스 수요 백분위와 기존 N노선까지 보행거리 백분위의 평균으로 후보를 순위화합니다.</p></div>
+<div class="step"><div class="n">03 · 우선 검토</div><b>세 가지 기준으로 순위 보기</b><p>종합순·수요순·접근공백순으로 바꿔 볼 수 있습니다. 종합순은 두 기준을 같은 비중으로 반영합니다.</p></div>
 </div>
+<p class="small"><b>순위 보는 법:</b> 현재 지도에 연결된 후보 377곳 안에서의 순위입니다. 수요순은 모델 추정 하차량이 많은 후보가 1위이고, 접근공백순은 기존 N노선까지 보행거리가 긴 후보가 1위입니다. 각 후보에는 모델 추정 하차량(명/일), 보행거리(m), 두 기준의 순위를 함께 표시합니다.</p>
 <h2 class="section-title">접근공백의 뜻</h2>
 <div class="access">
 <div class="node"><b>후보 정류장</b>현재 심야운행 없는 기존 정류장</div><div class="arrow">→</div>
 <div class="node"><b>보행망 거리</b>UNA 최단거리로 계산</div><div class="arrow">→</div>
 <div class="node"><b>53개 N노선 경유 지점</b>현재 접근성을 비교하는 기준</div>
 </div>
-<p class="small">후보와 기준 정류장을 보행망에 스냅해 계산했습니다. 실제 노선·배차·운행 가능성 또는 운행 후 승객 수를 예측하지 않습니다.</p>
+<p class="small">후보와 기준 정류장을 보행망에 스냅해 계산했습니다. 접근공백순은 거리가 긴 후보부터 정렬한 상대 순위입니다. 실제 노선·배차·운행 가능성 또는 운행 후 승객 수를 예측하지 않습니다.</p>
 <h2 class="section-title">결과를 해석할 때 기억할 점</h2>
 <div class="limits">
 <div class="limit"><div class="icon">〰</div><b>보행량은 추정치</b><p>실제 보행자 계측이 아닙니다. 한 사람의 흐름이 여러 링크에 나타날 수 있습니다.</p></div>

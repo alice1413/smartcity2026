@@ -99,7 +99,7 @@ show('crime',crimes);show('place',places);show('trend',trend);
  try{
   const [boundary,stations]=await Promise.all([loadGz('./gwanak_boundary.geojson.gz'),loadGz('./subway_4_approved_202610.geojson.gz.b64',true)]);
   const district=L.geoJSON(boundary,{style:{color:'#5ee0be',weight:2.4,fillColor:'#23776a',fillOpacity:.25}}).addTo(map);
-  stations.features.forEach(f=>{const p=f.properties||{},xy=f.geometry.coordinates,m=L.circleMarker([xy[1],xy[0]],{radius:5,className:'locator-dot',color:'#ebfff9',weight:1.5,fillColor:'#5ee0be',fillOpacity:1}).addTo(map);m.bindTooltip(p.station_name||'지하철역',{direction:'top',offset:[0,-4],className:'locator-label'});m.bindPopup('<b>'+String(p.station_name||'지하철역')+'</b><br>2호선 대표 좌표<br>2026년 10월 23~01시 하차 합계 '+Number(p.alight_night_total||0).toLocaleString('ko-KR')+'명<br><small>역 출입구가 아닌 대표점</small>')});
+  stations.features.forEach(f=>{const p=f.properties||{},xy=f.geometry.coordinates,m=L.circleMarker([xy[1],xy[0]],{radius:5,className:'locator-dot',color:'#ebfff9',weight:1.5,fillColor:'#5ee0be',fillOpacity:1}).addTo(map);m.bindTooltip(p.station_name||'지하철역',{permanent:true,direction:'top',offset:[0,-5],className:'locator-label'})});
   map.setView([37.48,126.94],11);
  }catch(e){document.getElementById('gwanakLocator').innerHTML='<div style="padding:16px;color:#a1b0b8;font-size:11px">관악구 위치 자료를 불러오지 못했습니다.</div>'}
 })();

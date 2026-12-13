@@ -27,7 +27,7 @@ a.source{color:#82dac4}
 <div class="metrics">
 <div class="metric"><div class="num">17개 · 2.75km</div><div class="label">CCTV 구간 간격 공백</div><div class="micro">같은 연속 보행구간에서 이웃 CCTV 간 보행망 거리가 100m 이상인 구간</div></div>
 <div class="metric"><div class="num">50 / 100 / 150m</div><div class="label">직접도움시설 거리 시나리오</div><div class="micro">비상벨·안심지킴이집까지 UNA 보행망 거리. 공식 기준이 아닌 비교 가정</div></div>
-<div class="metric"><div class="num">ρ = 0.731</div><div class="label">공백노출량 순위 ↔ 전체 귀가 순위</div><div class="micro">21개 동의 순위 비교. 안전도나 시설 효과의 검증값은 아닙니다.</div></div>
+<div class="metric"><div class="num">흐름 × 길이</div><div class="label">공백노출량 계산</div><div class="micro">모델 흐름과 공백 구간 길이를 함께 반영한 현장 점검 우선순위 참고값</div></div>
 </div>
 <p class="small"><b>먼저 읽을 점:</b> 이 분석은 단일 안전 점수로 합치지 않습니다. CCTV 구간 공백과 직접도움시설 거리 공백은 서로 다른 정의로 따로 제시합니다. 10m는 시설점을 링크에 붙이는 좌표 연결 허용거리이지 시설 커버 반경이 아닙니다.</p>
 <h2 class="section-title">심야버스 모델 요약</h2>
@@ -89,12 +89,8 @@ a.source{color:#82dac4}
 <div class="node"><b>경로 인근 흐름노출</b>전체의 2.97%</div>
 </div>
 <p class="small">10m는 경로와 보행 링크를 연결하기 위한 공간 허용거리입니다. 경로 주변의 공백이나 흐름노출을 살펴본 비교이며, 경로 지정이 공백을 줄였거나 안전을 높였다는 인과효과를 입증하지 않습니다. 경로는 2023년 검증용 자료라 기준 시점도 다릅니다.</p>
-<h2 class="section-title">행정동 귀가 순위와 비교</h2>
-<table><thead><tr><th>비교 항목 (21개 동)</th><th>Spearman ρ</th><th>순열검정 p</th><th>읽는 법</th></tr></thead><tbody>
-<tr><td>공백노출량 순위 ↔ 전체 귀가 순위</td><td>0.731</td><td>0.0002</td><td>양의 순위 관계</td></tr>
-<tr><td>공백노출량 순위 ↔ 여성 20~39세 귀가 순위</td><td>0.751</td><td>0.0003</td><td>양의 순위 관계</td></tr>
-</tbody></table>
-<p class="small">공백노출량 순위가 높은 동에서 전체·여성 귀가 순위도 높은 경향이 관찰됐습니다. 이는 행정동 간 순위 관계이며, 시설 공백이 귀가량을 발생시켰거나 안전시설이 위험을 줄였다는 증거가 아닙니다.</p>
+<h2 class="section-title">공백노출량 읽는 법</h2>
+<p class="small">공백노출량은 링크별 모형 보행 흐름 × 링크 길이 × 공백 여부를 합산한 분석값입니다. 실제 보행자 수나 인·km, 범죄 위험도 또는 시설 효과를 뜻하지 않으며, 행정동 귀가 순위와의 상관 결과는 이 페이지에서 제외했습니다.</p>
 <p class="small"><b>분석 범위와 한계:</b> 2025년 관악구 경계 21개 동 안의 UNA 링크 8,584개. 버스 200m·지하철 800m 접근 가정의 모형 흐름이며, 두 흐름이 같은 사람을 중복 포함할 수 있습니다. CCTV의 구간 연결과 직접도움시설 거리 판정은 자료 좌표와 보행망 품질에 영향을 받고, 촬영 방향·시야·시설 작동 여부는 반영하지 않습니다.</p>
 <h2 class="section-title">이 결과를 다음 행동으로</h2>
 <div class="actions">

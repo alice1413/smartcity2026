@@ -18,11 +18,11 @@ a.source{color:#82dac4}
 </style></head>
 <body>
 <header class="top"><div><div class="brand">서울 심야보행 안전공백 지도</div><div class="sub">핵심 결과와 해석 기준</div></div>
-<nav><a href="./index.html">01 범죄 현황</a><a href="./safety_map.html">02 보행·안전시설</a><a href="./scenario1.html">03 안전시설 보강</a><a href="./scenario2.html">04 심야버스 정류장</a><a class="active" href="./limitations.html">05 지표와 한계</a></nav></header>
+<nav><a href="./index.html">01 목표, 배경</a><a href="./safety_map.html">02 지표: 귀가 흐름, 안전공백</a><a href="./scenario1.html">03 공간분석, 시설 보강</a><a href="./scenario2.html">04 예측: 심야버스</a><a class="active" href="./limitations.html">05 한계, 시사점</a></nav></header>
 <main>
 <div class="eyebrow">05 · 지표와 한계</div><h1>지표는 무엇을 뜻하나요?</h1>
 <p class="lead">CCTV 구간 간격 공백, 직접도움시설까지의 보행거리, 흐름과 겹치는 공백노출량을 각각 설명하고 심야버스 후보 점수와 자료의 한계를 정리합니다.</p>
-<div class="hero"><p><b>읽는 법</b> · 지도와 모델은 안전·위험을 확정하거나 정책 효과를 보장하지 않습니다.<br>현장 확인을 시작할 곳을 제안하는 1차 점검 도구입니다.</p><div class="scope"><span class="pill">관악구 사례</span><span class="pill">24개월 N버스 하차</span><span class="pill">비교용 시나리오</span></div></div>
+<div class="hero"><p><b>읽는 법</b> · 지도와 모델은 안전·위험을 확정하거나 정책 효과를 보장하지 않습니다.<br>현장 확인을 시작할 곳을 제안하는 1차 점검 도구입니다.</p><div class="scope"><span class="pill">관악구 사례</span><span class="pill">24개월 N버스 하차</span><span class="pill">비교용 시나리오</span><span class="pill">좌표계 EPSG:5179</span></div></div>
 <h2 class="section-title">안전시설 공백은 나눠서 봅니다</h2>
 <div class="metrics">
 <div class="metric"><div class="num">17개 · 2.75km</div><div class="label">CCTV 구간 간격 공백</div><div class="micro">같은 연속 보행구간에서 이웃 CCTV 간 보행망 거리가 100m 이상인 구간</div></div>
@@ -40,9 +40,9 @@ a.source{color:#82dac4}
 <div class="pipeline">
 <div class="step"><div class="n">01 · 학습</div><b>N버스 실제 하차 패턴</b><p>2024.11–2026.10, 서울 N버스 정류장의 23~05시 일평균 하차량을 학습했습니다.</p></div>
 <div class="step"><div class="n">02 · 시나리오 추정</div><b>N노선 1개 운행 가정</b><p>후보마다 23~05시 하루 9회 운행을 가정해 하차량을 추정합니다. 실제 신설 후 승객 수는 아닙니다.</p></div>
-<div class="step"><div class="n">03 · 우선 검토</div><b>세 가지 기준으로 순위 보기</b><p>종합순·수요순·접근공백순으로 바꿔 볼 수 있습니다. 종합순은 두 기준을 같은 비중으로 반영합니다.</p></div>
+<div class="step"><div class="n">03 · 우선 검토</div><b>세 가지 기준으로 순위 보기</b><p>종합순·수요순·기존 N노선까지 거리순과 수요·거리 종합순을 비교합니다. 거리는 ML 입력이 아닌 별도 탐색 지표입니다.</p></div>
 </div>
-<p class="small"><b>순위 보는 법:</b> 현재 지도에 연결된 후보 377곳 안에서의 순위입니다. 수요순은 모델 추정 하차량이 많은 후보가 1위이고, 접근공백순은 기존 N노선까지 보행거리가 긴 후보가 1위입니다. 각 후보에는 모델 추정 하차량(명/일), 보행거리(m), 두 기준의 순위를 함께 표시합니다.</p>
+<p class="small"><b>순위 보는 법:</b> 현재 지도에 연결된 후보 377곳 안에서의 순위입니다. 수요순은 모델 추정 하차량이 많은 후보가 1위이고, 거리순은 기존 N노선까지 UNA 보행망 거리가 긴 후보가 1위입니다. 보행거리는 모델 학습 변수에 포함되지 않으며 검증된 접근성 평가도 아닙니다. 두 순위를 같은 비중으로 평균한 종합순은 탐색용 비교입니다. 각 후보의 추정 하차량(명/일), 보행거리(m), 순위를 함께 표시합니다.</p>
 <h2 class="section-title">접근공백의 뜻</h2>
 <div class="access">
 <div class="node"><b>후보 정류장</b>현재 심야운행 없는 기존 정류장</div><div class="arrow">→</div>
@@ -131,5 +131,5 @@ a.source{color:#82dac4}
 </ul>
 <p>개선에 필요한 자료: 야간 보행량 현장 조사, 시설 작동 기록, CCTV 시야·보안등 조도, 정류장별 심야 승하차, 시범 운행 이후 이용 자료.</p>
 </div></details>
-<div class="footer">이 서비스는 현장 점검과 의사결정의 시작점입니다. 실제 시설 설치와 운행 전에는 최신 자료, 담당 기관 확인, 현장 여건 검토가 필요합니다.</div>
+<div class="footer">이 서비스는 현장 점검과 의사결정의 시작점입니다. 실제 시설 설치와 운행 전에는 최신 자료, 담당 기관 확인, 현장 여건 검토가 필요합니다. 좌표계: EPSG:5179. <a href="https://github.com/alice1413/smartcity2026" target="_blank" rel="noopener">GitHub 저장소 ↗</a></div>
 </main></body></html>

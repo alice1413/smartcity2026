@@ -1,0 +1,44 @@
+{
+  "district": "관악구",
+  "source_network": "서울시 자치구별 도보 네트워크 공간정보.csv (OA-21208), 2026-12-13",
+  "road_or_alley_id": "공식 도로명/골목명 구간 ID는 입력자료에서 확인되지 않음. 링크 ID와 시작·끝 노드 ID 기반으로 교차로·분기 사이 topology corridor 대리구간을 구성.",
+  "corridor_definition": "same-type ordinary outdoor walking links joined through degree-2 nodes; split at branches/intersections and special-link type changes",
+  "cctv_rule": "A corridor has no CCTV point assigned within 10m to any constituent link",
+  "snap_tolerance_m": 10,
+  "eligible_links": 10677,
+  "topology_corridors_total": 9662,
+  "cctv_points": 2457,
+  "cctv_points_assigned_within_10m": 1721,
+  "no_cctv_corridors": 8071,
+  "no_cctv_length_m": 374206.2,
+  "total_corridor_length_m": 484094.9,
+  "no_cctv_length_share_pct": 77.3,
+  "fully_reconstructed_corridors_for_map": 8061,
+  "fully_reconstructed_length_m": 372928,
+  "incomplete_corridors_omitted_from_map": 10,
+  "omitted_length_m": 1278.2,
+  "omitted_corridor_ids": [
+    "C00528",
+    "C07737",
+    "C03881",
+    "C07932",
+    "C03880",
+    "C00570",
+    "C03992",
+    "C09208",
+    "C03879",
+    "C06446"
+  ],
+  "snap_sensitivity_corridors_without_camera": {
+    "5": 8366,
+    "10": 8071,
+    "15": 8009,
+    "20": 7979
+  },
+  "limits": [
+    "These are topology-derived network segments, not official alley or street-name segments.",
+    "10m is the facility-to-network matching tolerance, not camera coverage radius.",
+    "Camera direction, field of view, operation, and actual image coverage are unknown.",
+    "Ten identified zero-camera corridors totaling 1.278 km are omitted from the web overlay because one or more constituent source-link geometries are missing in the current map network."
+  ]
+}

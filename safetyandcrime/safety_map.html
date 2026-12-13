@@ -11,7 +11,7 @@
 h1{font-size:20px;margin:0 0 4px}.subtitle{font-size:12px;color:var(--muted)}.top nav{display:flex;gap:14px;flex-wrap:wrap}.top a{font-size:12px;color:#b6c5cc;text-decoration:none;font-weight:700}.top a:hover{color:#72e8cc}
 .layout{height:calc(100vh - 74px);min-height:600px;display:grid;grid-template-columns:minmax(0,1fr) 370px}.side{grid-column:2;grid-row:1;overflow:auto;background:var(--panel);border-right:1px solid var(--line);padding:15px}h2{font-size:14px;margin:0 0 9px}
 .note{background:#17241f;border:1px solid #29443b;border-radius:10px;padding:11px 12px;color:#c5ddd5;font-size:11px;line-height:1.55;margin-bottom:11px}.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0 14px}.stat{border:1px solid var(--line);background:#0c1217;border-radius:10px;padding:9px 10px;min-height:60px}.stat b{display:block;font-size:18px;line-height:1.1;font-variant-numeric:tabular-nums;color:#f4f7f8}.stat span{font-size:10px;color:var(--muted)}
-.section{border-top:1px solid #26333b;padding:13px 0}.control-label{font-size:11px;color:#bdc9cf;margin-bottom:6px;font-weight:700}.choices{display:flex;gap:6px;flex-wrap:wrap}.choice{border:1px solid #36454e;background:#151e24;color:#dbe5e9;border-radius:8px;padding:7px 9px;font-size:11px;cursor:pointer}.choice[aria-pressed="true"]{background:#143b34;border-color:#45c6a8;color:#96f1d9;font-weight:700}
+.analysis-toggle{display:flex;align-items:center;gap:9px;cursor:pointer;color:inherit}.analysis-toggle input{width:17px;height:17px;accent-color:#56ddc0;cursor:pointer}.analysis-toggle span{font-weight:750}.section{border-top:1px solid #26333b;padding:13px 0}.control-label{font-size:11px;color:#bdc9cf;margin-bottom:6px;font-weight:700}.choices{display:flex;gap:6px;flex-wrap:wrap}.choice{border:1px solid #36454e;background:#151e24;color:#dbe5e9;border-radius:8px;padding:7px 9px;font-size:11px;cursor:pointer}.choice[aria-pressed="true"]{background:#143b34;border-color:#45c6a8;color:#96f1d9;font-weight:700}
 .thresholds{display:flex;gap:6px}.threshold{flex:1;border:1px solid #36454e;background:#151e24;color:#dbe5e9;border-radius:8px;padding:7px 3px;font-size:11px;cursor:pointer}.threshold[aria-pressed="true"]{background:#39434b;color:#fff;border-color:#687984}
 .layer-list{display:grid;gap:5px}.layer-row{display:flex;align-items:center;gap:8px;border:1px solid #2b3942;background:#0c1318;border-radius:8px;padding:7px 8px;font-size:11px;cursor:pointer}.layer-row input{accent-color:#56ddc0}.layer-row .n{margin-left:auto;color:#a1b0b8;font-variant-numeric:tabular-nums}.layer-number{display:grid;place-items:center;min-width:18px;height:18px;border-radius:6px;background:#1a2a31;color:#b6d7d4;font-size:10px;font-weight:800;flex:none}.layer-number.n1{color:#c3acef;background:#2e2540}.layer-number.n2{color:#eea7b6;background:#3d2630}.swatch{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}.line-swatch{display:inline-block;width:20px;border-top:3px solid;vertical-align:middle}
 .small{font-size:10px;color:#9eafb8;line-height:1.55}.details{margin-top:8px;border:1px solid var(--line);border-radius:9px;font-size:10px;color:#b4c2c8;background:#0c1318}.details summary{padding:9px;cursor:pointer;font-weight:700}.details div{padding:0 10px 10px;line-height:1.6}
@@ -49,7 +49,8 @@ input,select,button{border-radius:8px}button,.pill,.seg button{transition:backgr
       <div class="stat"><b id="statDirectGaps">—</b><span id="statDirectLabel">직접 도움시설 취약 링크 · 200m</span></div>
     </div>
     <div class="section">
-      <div class="control-label">어떤 귀가 흐름을 볼까요?</div>
+      <div class="control-label"><label class="analysis-toggle"><input type="checkbox" data-layer="routes" checked><span>심야 귀가 흐름</span></label></div>
+      <div class="small" style="margin:-2px 0 8px">심야 대중교통에서 내린 뒤 주거지 방향으로 이어지는 보행 흐름입니다.</div>
       <div class="choices">
         <button class="choice" data-flow="combined" aria-pressed="true">버스+지하철</button>
         <button class="choice" data-flow="bus" aria-pressed="false">버스 200m</button>
@@ -58,12 +59,12 @@ input,select,button{border-radius:8px}button,.pill,.seg button{transition:backgr
       <div class="small" style="margin-top:6px">버스·지하철 흐름은 서로 다른 반경과 모형에서 계산했습니다. 합산 보행량은 링크별 추정량의 합으로, 고유 인원수나 실제 보행량이 아닙니다.</div>
     </div>
     <div class="section">
-      <div class="control-label">CCTV 간격 공백 기준</div>
+      <div class="control-label"><label class="analysis-toggle"><input type="checkbox" data-layer="gaps"><span>환경안전시설 공백 · CCTV</span></label></div>
       <div class="stat"><b>100m 이상</b><span>같은 연속 보행 구간에서 이웃 CCTV 사이 보행망 거리</span></div>
       <div class="small" style="margin-top:6px">CCTV 점을 보행 링크에 10m 이내로 연결한 뒤, 교차로 사이 연속 구간에서 이웃 CCTV 간 보행망 거리가 100m 이상인 선분만 공백으로 표시합니다. 10m는 위치를 링크에 배정하는 허용거리이며 CCTV 촬영 범위가 아닙니다. 카메라 방향·시야·작동 여부를 반영하지 않은 현장 확인용 지표입니다.</div>
     </div>
     <div class="section">
-      <div class="control-label">직접 도움시설 취약 기준</div>
+      <div class="control-label"><label class="analysis-toggle"><input type="checkbox" data-layer="directGaps"><span>직접안전시설 공백</span></label></div>
       <div class="thresholds">
         <button class="threshold" data-direct-threshold="100" aria-pressed="false">100m</button>
         <button class="threshold" data-direct-threshold="200" aria-pressed="true">200m</button>
@@ -72,13 +73,13 @@ input,select,button{border-radius:8px}button,.pill,.seg button{transition:backgr
       <div class="small" style="margin-top:6px">안전비상벨·안심지킴이집 중 가장 가까운 시설을 기준으로 합니다(경찰·파출소 제외). 보행링크 중앙점에서 보행망 최단거리로 계산하며, 100·200·300m는 비교 시나리오입니다. 시설 좌표와 보행망 연결거리도 포함됩니다. 시설과 연결되지 않는 보행망 구성요소는 접근 불가 공백으로 봅니다.</div>
     </div>
     <div class="section">
-      <div class="control-label">분석 레이어 · 0 / 1 / 2</div>
-      <div class="small" style="margin:0 0 8px">1번은 도움시설까지 보행거리가 긴 링크, 2번은 같은 보행 구간에서 CCTV 간격이 100m 이상인 선분입니다.</div>
+      <div class="section-title">분석 레이어 범례</div>
+      <div class="small" style="margin:0 0 8px">0 흐름선 · 1 직접안전시설 공백 · 2 같은 골목의 CCTV 간격 100m 이상 구간. 켜고 끄기는 각 분석 카드 제목에서 조작합니다.</div>
       <div class="layer-list">
-        <label class="layer-row"><input type="checkbox" data-layer="routes" checked><span class="layer-number">0</span><span class="line-swatch" id="routeSwatch" style="border-color:#72cbb9"></span>보행로 · 심야 귀가 흐름 <span class="n" id="countRoutes"></span></label>
-        <label class="layer-row"><input type="checkbox" data-layer="directGaps"><span class="layer-number n1">1</span><span class="line-swatch" style="border-color:#bd8aff;border-top-style:dotted"></span>보행로 중 직접안전시설 공백 <span class="n" id="countDirectGaps"></span></label>
-        <label class="layer-row"><input type="checkbox" data-layer="gaps"><span class="layer-number n2">2</span><span class="line-swatch" style="border-color:#ff4fd8;border-top-style:dashed"></span>CCTV 간격 100m 이상 구간 <span class="n" id="countGaps"></span></label>
-              </div>
+        <div class="layer-row"><span class="layer-number">0</span><span class="line-swatch" id="routeSwatch" style="border-color:#72cbb9"></span>보행로 · 심야 귀가 흐름 <span class="n" id="countRoutes"></span></div>
+        <div class="layer-row"><span class="layer-number n1">1</span><span class="line-swatch" style="border-color:#bd8aff;border-top-style:dotted"></span>보행로 중 직접안전시설 공백 <span class="n" id="countDirectGaps"></span></div>
+        <div class="layer-row"><span class="layer-number n2">2</span><span class="line-swatch" style="border-color:#ff4fd8;border-top-style:dashed"></span>CCTV 간격 100m 이상 구간 <span class="n" id="countGaps"></span></div>
+      </div>
     </div>
     <details class="details">
       <summary>참고 위치 표시 · 정류장/안전시설</summary>

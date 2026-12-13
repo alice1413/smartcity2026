@@ -93,11 +93,11 @@ input,select,button{border-radius:8px}button,.pill,.seg button{transition:backgr
     <div class="map-top"><b>관악구 · 심야 귀가 보행 시나리오</b><br><span id="mapHint">옅은 흰색=전체 보행망 · 색과 선 굵기=추정 보행량</span><br><span class="small">보행 링크를 누르면 흐름을, 분홍 공백 선을 누르면 CCTV 사이 보행망 거리와 로드뷰를 확인할 수 있습니다.</span></div>
     <div class="map-legend"><b>지도 범례</b>
       <div class="legend-line"><span class="line-swatch" style="border-color:#edf3f5;opacity:.42"></span>전체 보행망</div>
-      <div class="legend-line"><span class="line-swatch" style="border-color:#46b6a6"></span>낮은 흐름</div>
+      <div class="legend-line"><span class="line-swatch" style="border-color:#46b6a6"></span>낮은 흐름 <b id="countRoutes">—</b></div>
       <div class="legend-line"><span class="line-swatch" style="border-color:#ffe08a;border-width:3px"></span>중간 흐름</div>
       <div class="legend-line"><span class="line-swatch" style="border-color:#f05a59;border-width:4px"></span>높은 흐름</div>
-      <div class="legend-line"><span class="line-swatch" style="border-color:#bd8aff;border-top-style:dotted"></span>직접 도움시설 공백</div>
-      <div class="legend-line"><span class="line-swatch" style="border-color:#ff4fd8;border-top-style:dashed"></span>CCTV 간격 100m 이상</div>
+      <div class="legend-line"><span class="line-swatch" style="border-color:#bd8aff;border-top-style:dotted"></span>직접 도움시설 공백 <b id="countDirectGaps">—</b></div>
+      <div class="legend-line"><span class="line-swatch" style="border-color:#ff4fd8;border-top-style:dashed"></span>CCTV 간격 100m 이상 <b id="countGaps">—</b></div>
       <details class="legend-facilities"><summary>정류장·시설 위치 켜기/끄기</summary><div class="legend-checks">
         <label><input type="checkbox" data-layer="busStops"> 버스 정류장 <span>1,173</span></label>
         <label><input type="checkbox" data-layer="subwayStops"> 지하철역 <span>27</span></label>
